@@ -27,64 +27,72 @@ public class HelperDB extends SQLiteOpenHelper {
     public static final String COL_IMAGE_URI = "image_uri";
 
 
-    public HelperDB(Context context) {
+    public HelperDB(Context context) { // בנאי של המחלקה
         super(context, DB_NAME, null, DB_VERSION);
         copyDatabase(context); // Copies assets/driving_b_db.db to the device on first run
     }
+    // מעתיקים את המסד נתונים שכבר יש לנו
     private void copyDatabase(Context context) {
-        File dbFile = context.getDatabasePath(DB_NAME);
-        if (dbFile.exists()) return;
+        File dbFile = context.getDatabasePath(DB_NAME); // מקבל את הנתיב שבו האפליקציה שומרת את מסד הנתונים שלה
+        if (dbFile.exists()) return; // אם מסד הנתונים כבר קיים במכשיר, אין צורך להעתיק אותו שוב
 
-        dbFile.getParentFile().mkdirs();
-        try (InputStream is = context.getAssets().open(DB_NAME);
-             OutputStream os = new FileOutputStream(dbFile)) {
-            byte[] buffer = new byte[1024];
-            int length;
-            while ((length = is.read(buffer)) > 0) {
-                os.write(buffer, 0, length);
+        dbFile.getParentFile().mkdirs(); // יוצר את תיקיית האב אם היא עדיין לא קיימת, כדי למנוע שגיאת נתיב חסר
+
+        try (InputStream is = context.getAssets().open(DB_NAME); // 1. פותח זרם קריאה מהקובץ המוכן שנמצא בתיקיית assets
+             OutputStream os = new FileOutputStream(dbFile)) // 2. פותח זרם כתיבה אל קובץ מסד הנתונים החדש במכשיר
+        {
+            byte[] buffer = new byte[1024]; // מערך בייטים המשמש כ"דלי" זמני להעברת הנתונים בחתיכות קטנות
+
+            int length = is.read(buffer); // קורא את החתיכה הראשונה (ושומר לתוך המערך) של הבייטים ושומר כמה בייטים נקראו
+
+            while (length != -1) { // ממשיך ללולאה כל עוד נקראו בייטים (כשמגיעים לסוף הקובץ מוחזר -1)
+
+                os.write(buffer, 0, length); // כותב לקובץ החדש בדיוק את כמות הבייטים שנקראה בחתיכה הזו
+
+                length = is.read(buffer); //  קורא את החתיכה הבאה של הבייטים לקראת הסיבוב הבא של הלולאה (מחליף את הביטים שהיו במערך בביטים חדשים)
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // מדפיס את פרטי השגיאה אם קרתה בעיה בקריאה או בכתיבה של הקובץ
         }
     }
     @Override
-    public void onCreate(SQLiteDatabase db) {
+    public void onCreate(SQLiteDatabase db) { //העפולה ריקה כי כבר העתקנו את כל הטבלות למסד נתונים, פעולה זה חייבת להיות קיימת
     }
 
     // 1. תמרורים
     public Question getTamrurimQuestion() {
         return getRandomQuestionByCategory("תמרורים");
-    }
+    } // שאלה של תמרורים
 
     // 2. חוקי התנועה
-    public Question getHukeiHatnuaQuestion() {
+    public Question getHukeiHatnuaQuestion() { // שאלה של עוקח התנועה
         return getRandomQuestionByCategory("חוקי התנועה");
     }
 
     // 3. בטיחות בדרכים
-    public Question getBetihutBadrachimQuestion() {
-        return getRandomQuestionByCategory("בטיחות בדרכים"); // אם לא שינית את השם ב-DB, כתוב כאן "בטיחות"
+    public Question getBetihutBadrachimQuestion() { //  שאלה של בטיחות בדרכים
+        return getRandomQuestionByCategory("בטיחות בדרכים");
     }
 
     // 4. הכרה לאוטו
-    public Question getHakaratHarechevQuestion() {
-        return getRandomQuestionByCategory("הכרה לאוטו"); // אם לא שינית את השם ב-DB, כתוב כאן "הכרת הרכב"
+    public Question getHakaratHarechevQuestion() { // שאלה של הכרת הרכב
+        return getRandomQuestionByCategory("הכרה לאוטו");
     }
 
-    // מתודת עזר פנימית שמונעת שכפול קוד ומבצעת את השליפה בפועל
+    // מתודת עזר פנימית השולפת שאלה אקראית לפי שם קטגוריה
     private Question getRandomQuestionByCategory(String categoryName) {
         SQLiteDatabase db = this.getReadableDatabase();
         Question q = null;
 
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM " + TABLE_QUESTIONS + " WHERE " + COL_CATEGORY + " = ? ORDER BY RANDOM() LIMIT 1",
-                new String[]{categoryName}
+                "SELECT * FROM " + TABLE_QUESTIONS + " WHERE " + COL_CATEGORY + " = ? ORDER BY RANDOM() LIMIT 1", //מיון רנדומלי של השורות
+                new String[]{categoryName} // גודל מערך לפי מספר קריטריונים
         );
 
-        if (cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) { //בודק אם הוחזרה שאלה
             q = new Question(
-                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
-                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)), // מקבלים את המידע עבור השאלה
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)), //   getColumnIndexOrThrow מקבלים את המידע על השאלה או זורקים שגיאה
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_1)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_2)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_3)),

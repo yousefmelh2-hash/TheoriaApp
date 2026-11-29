@@ -19,7 +19,8 @@ import java.util.Collections;
 
 public class Practice extends AppCompatActivity {
 private Boolean doneFirstQuestion=false;
-private boolean inPreviousQUestion=false;
+    private  int totalQuestions=0;
+private boolean inPreviousQuestion =false;
 private int numberOfQuestions =0;
 
 TextView tvQuestion;
@@ -38,25 +39,25 @@ ArrayList<Question> questions=new ArrayList<>();
         setContentView(R.layout.activity_practice);
        initComponents();
        setListeners();
-       loadNewQuestion();
+       loadTamrurimQuestion();
     }
 
-    private void loadNewQuestion() {
-        inPreviousQUestion=false;
-        currentQuestion = dbHelper.getTamrurimQuestion();
+    private void loadTamrurimQuestion() { // מריץ שאלה של תמרורים
+
+        currentQuestion = dbHelper.getTamrurimQuestion(); // שולפים את השאלה מהמסד נתונים
 
         if (currentQuestion != null) {
-            tvQuestion.setText(currentQuestion.questionText);
+            tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
 
-            currentCorrectAnswer = currentQuestion.correctAnswer;
+            currentCorrectAnswer = currentQuestion.correctAnswer; // שאלה נוכחית
 
             // הכנסת 4 התשובות לרשימה וערבוב שלהן
-            ArrayList<String> answers = new ArrayList<>();
+            ArrayList<String> answers = new ArrayList<>(); // מכינים מערך כדי להכין את התערובת של השאלה
             answers.add(currentQuestion.answer1);
             answers.add(currentQuestion.answer2);
             answers.add(currentQuestion.answer3);
             answers.add(currentQuestion.correctAnswer);
-            Collections.shuffle(answers);
+            Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
 
             radioBtnAnswer1.setText(answers.get(0));
             radioBtnAnswer2.setText(answers.get(1));
@@ -66,7 +67,7 @@ ArrayList<Question> questions=new ArrayList<>();
             // ניקוי הבחירה מהשאלה הקודמת
             radioGroup.clearCheck();
             if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
-                picture.setVisibility(View.VISIBLE);
+                picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
 
                 // Use Glide to download and display the image from the URL
                 Glide.with(this)
@@ -78,7 +79,7 @@ ArrayList<Question> questions=new ArrayList<>();
                 picture.setVisibility(View.GONE);
             }
         }
-        radioBtnAnswer1.setTextColor(Color.WHITE);
+        radioBtnAnswer1.setTextColor(Color.WHITE); // שמים צבע לבן לתשובות
         radioBtnAnswer2.setTextColor(Color.WHITE);
         radioBtnAnswer3.setTextColor(Color.WHITE);
         radioBtnAnswer4.setTextColor(Color.WHITE);
@@ -91,14 +92,26 @@ ArrayList<Question> questions=new ArrayList<>();
             if (numberOfQuestions==0 ){
                 Toast.makeText(Practice.this, "אי אפשר לחזור, כי לא פתרת שאלה קודמת", Toast.LENGTH_SHORT).show();
             }
-            else {}
+            else {
+                numberOfQuestions--; // ה- INDEX של השאלה יורד
+                inPreviousQuestion =true; // משתנה בוליאני שבודק אם אנחנו בשאלה קודמת
+                loadPreviousQuestion(); // מפעילים את השאלה הקודמת
+
+            }
         }
     });
     btnNext.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View v) {
-            loadNewQuestion();
-            if (!inPreviousQUestion){numberOfQuestions++;}
+            if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
+                loadPreviousQuestion();
+                numberOfQuestions++;
+            }
+            else { // אם טוענים שאלה חדשה
+                inPreviousQuestion=false;
+                numberOfQuestions++;
+            totalQuestions=numberOfQuestions;}
+            loadTamrurimQuestion();
             questions.add(currentQuestion);
         }
     });
@@ -134,40 +147,7 @@ ArrayList<Question> questions=new ArrayList<>();
     }
 
     private void loadPreviousQuestion(){
-            /*inPreviousQUestion=true;
-            tvQuestion.setText(currentQuestion.questionText);
-
-
-        Question prevQuestion = questions.get(numberOfQuestions-1);
-        currentCorrectAnswer = prevQuestion.correctAnswer;
-
-            radioBtnAnswer1.setText(prevQuestion.answer1);
-            radioBtnAnswer2.setText(prevQuestion.answer2);
-            radioBtnAnswer3.setText(prevQuestion.answer3);
-            radioBtnAnswer4.setText(prevQuestion.correctAnswer);
-
-        radioGroup.clearCheck();
-
-            if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
-                picture.setVisibility(View.VISIBLE);
-
-                // Use Glide to download and display the image from the URL
-                Glide.with(this)
-                        .load(prevQuestion.imageUri)
-                        .into(picture);
-
-            } else {
-                // Hide the ImageView if there is no image for this question
-                picture.setVisibility(View.GONE);
-            }
-        for (int i = 0; i < 4; i++) {
-            RadioButton rb = (RadioButton) radioGroup.getChildAt(i);
-            rb.setTextColor(Color.WHITE); // Reset color first
-
-            if (rb.getText().toString().equals(currentCorrectAnswer)) {
-                rb.setTextColor(Color.GREEN);
-            }
-        }*/
+           currentQuestion = questions.get(numberOfQuestions);
 
     }
 
