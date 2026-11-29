@@ -36,12 +36,12 @@ public class HelperDB extends SQLiteOpenHelper {
         File dbFile = context.getDatabasePath(DB_NAME); // מקבל את הנתיב שבו האפליקציה שומרת את מסד הנתונים שלה
         if (dbFile.exists()) return; // אם מסד הנתונים כבר קיים במכשיר, אין צורך להעתיק אותו שוב
 
-        dbFile.getParentFile().mkdirs(); // יוצר את תיקיית האב אם היא עדיין לא קיימת, כדי למנוע שגיאת נתיב חסר
+        dbFile.getParentFile().mkdirs(); // makeDirectory יוצר את תיקיית האב אם היא עדיין לא קיימת, כדי למנוע שגיאת נתיב חסר
 
         try (InputStream is = context.getAssets().open(DB_NAME); // 1. פותח זרם קריאה מהקובץ המוכן שנמצא בתיקיית assets
              OutputStream os = new FileOutputStream(dbFile)) // 2. פותח זרם כתיבה אל קובץ מסד הנתונים החדש במכשיר
         {
-            byte[] buffer = new byte[1024]; // מערך בייטים המשמש כ"דלי" זמני להעברת הנתונים בחתיכות קטנות
+            byte[] buffer = new byte[1024]; //  מערך בייטים המשמש כ"דלי" זמני להעברת הנתונים בחתיכות קטנות (לא חייב דווקא 1024 היה עובד עם כל מספר)
 
             int length = is.read(buffer); // קורא את החתיכה הראשונה (ושומר לתוך המערך) של הבייטים ושומר כמה בייטים נקראו
 
@@ -106,6 +106,6 @@ public class HelperDB extends SQLiteOpenHelper {
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { // מתודה לעדכון מסד נתונים אבל במקרה שלי לא קריטי
     }
 }

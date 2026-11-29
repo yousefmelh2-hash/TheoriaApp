@@ -40,6 +40,9 @@ ArrayList<Question> questions=new ArrayList<>();
        initComponents();
        setListeners();
        loadTamrurimQuestion();
+        if (currentQuestion != null) {
+            questions.add(currentQuestion); // שומרים את השאלה הראשונה
+        }
     }
 
     private void loadTamrurimQuestion() { // מריץ שאלה של תמרורים
@@ -58,6 +61,7 @@ ArrayList<Question> questions=new ArrayList<>();
             answers.add(currentQuestion.answer3);
             answers.add(currentQuestion.correctAnswer);
             Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
+            currentQuestion.shuffledAnswers = new ArrayList<>(answers); // שומרים את הסדר השאלות כדי להציג אותם שוב אחר כך
 
             radioBtnAnswer1.setText(answers.get(0));
             radioBtnAnswer2.setText(answers.get(1));
@@ -104,15 +108,22 @@ ArrayList<Question> questions=new ArrayList<>();
         @Override
         public void onClick(View v) {
             if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
-                loadPreviousQuestion();
                 numberOfQuestions++;
+                loadPreviousQuestion();
+
             }
             else { // אם טוענים שאלה חדשה
-                inPreviousQuestion=false;
-                numberOfQuestions++;
-            totalQuestions=numberOfQuestions;}
-            loadTamrurimQuestion();
-            questions.add(currentQuestion);
+                inPreviousQuestion = false;
+                loadTamrurimQuestion();
+                if (currentQuestion != null) {
+
+                    questions.add(currentQuestion);
+
+                    numberOfQuestions++;
+                    totalQuestions = numberOfQuestions;
+                }
+
+            }
         }
     });
 
@@ -120,12 +131,13 @@ ArrayList<Question> questions=new ArrayList<>();
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
 
-                RadioButton selectedRadioButton = findViewById(checkedId);
+
+                RadioButton selectedRadioButton = findViewById(checkedId); // בודקים את הכפתור שנלחץ
 
 
                 // הבדיקה הזו חשובה כי clearCheck() מפעיל את המאזין עם null
                 if (selectedRadioButton != null) {
-
+                    currentQuestion.selectedAnswer = selectedRadioButton.getText().toString(); // שומרים את התשובה הנכונה
                     // אם צדק - ירוק, אם טעה - אדום
                     if (selectedRadioButton.getText().toString().equals(currentCorrectAnswer)) {
                         selectedRadioButton.setTextColor(Color.GREEN);
@@ -147,7 +159,82 @@ ArrayList<Question> questions=new ArrayList<>();
     }
 
     private void loadPreviousQuestion(){
-           currentQuestion = questions.get(numberOfQuestions);
+           currentQuestion = questions.get(numberOfQuestions); // 1. Get the question from the ArrayList
+           tvQuestion.setText(currentQuestion.questionText);   // 2. Display the question text
+        currentCorrectAnswer = currentQuestion.correctAnswer;  // 3. Update the correct answer
+
+        radioBtnAnswer1.setText(currentQuestion.shuffledAnswers.get(0)); // מציגים את השאלה הקודמת
+        radioBtnAnswer2.setText(currentQuestion.shuffledAnswers.get(1));
+        radioBtnAnswer3.setText(currentQuestion.shuffledAnswers.get(2));
+        radioBtnAnswer4.setText(currentQuestion.shuffledAnswers.get(3));
+
+        radioGroup.clearCheck(); // מנקים את הבחירה הקודמת
+
+        radioBtnAnswer1.setTextColor(Color.WHITE); // איפוס הצבעים של הכפתורים
+        radioBtnAnswer2.setTextColor(Color.WHITE);
+        radioBtnAnswer3.setTextColor(Color.WHITE);
+        radioBtnAnswer4.setTextColor(Color.WHITE);
+
+
+        if (currentQuestion.imageUri != null && // הצגת התמונה אם קיימת
+                !currentQuestion.imageUri.isEmpty()) {
+
+            picture.setVisibility(View.VISIBLE);
+
+            Glide.with(this)
+                    .load(currentQuestion.imageUri)
+                    .into(picture);
+
+        } else {
+            picture.setVisibility(View.GONE);
+        }
+
+        // בדיקה האם המשתמש כבר בחר תשובה בעבר
+        if (currentQuestion.selectedAnswer != null) {
+
+            // צביעת התשובה הנכונה בירוק
+            if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer))
+                radioBtnAnswer1.setTextColor(Color.GREEN);
+
+            if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer))
+                radioBtnAnswer2.setTextColor(Color.GREEN);
+
+            if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer))
+                radioBtnAnswer3.setTextColor(Color.GREEN);
+
+            if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer))
+                radioBtnAnswer4.setTextColor(Color.GREEN);
+
+            // שחזור התשובה שהמשתמש בחר בעבר
+            if (radioBtnAnswer1.getText().toString().equals(currentQuestion.selectedAnswer))
+                radioBtnAnswer1.setChecked(true);
+
+            else if (radioBtnAnswer2.getText().toString().equals(currentQuestion.selectedAnswer))
+                radioBtnAnswer2.setChecked(true);
+
+            else if (radioBtnAnswer3.getText().toString().equals(currentQuestion.selectedAnswer))
+                radioBtnAnswer3.setChecked(true);
+
+            else if (radioBtnAnswer4.getText().toString().equals(currentQuestion.selectedAnswer))
+                radioBtnAnswer4.setChecked(true);
+
+            // אם המשתמש בחר תשובה שגויה, צובעים אותה באדום
+            if (!currentQuestion.selectedAnswer.equals(currentCorrectAnswer)) {
+
+                if (radioBtnAnswer1.getText().toString().equals(currentQuestion.selectedAnswer))
+                    radioBtnAnswer1.setTextColor(Color.RED);
+
+                if (radioBtnAnswer2.getText().toString().equals(currentQuestion.selectedAnswer))
+                    radioBtnAnswer2.setTextColor(Color.RED);
+
+                if (radioBtnAnswer3.getText().toString().equals(currentQuestion.selectedAnswer))
+                    radioBtnAnswer3.setTextColor(Color.RED);
+
+                if (radioBtnAnswer4.getText().toString().equals(currentQuestion.selectedAnswer))
+                    radioBtnAnswer4.setTextColor(Color.RED);
+            }
+        }
+
 
     }
 

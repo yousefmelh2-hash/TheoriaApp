@@ -1,6 +1,9 @@
 package com.example.yousef;
 
+import java.util.ArrayList;
+
 public class Question {
+
     public int id;
     public String category;
     public String answer1;
@@ -9,6 +12,8 @@ public class Question {
     public String correctAnswer;
     public String questionText;
     public String imageUri;
+    public String selectedAnswer;
+    public ArrayList<String> shuffledAnswers;
 
     public Question(int id, String category, String answer1, String answer2, String answer3,
                     String correctAnswer, String questionText, String imageUri) {
