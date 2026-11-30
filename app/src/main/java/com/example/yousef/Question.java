@@ -12,9 +12,10 @@ public class Question {
     public String correctAnswer;
     public String questionText;
     public String imageUri;
-    public String selectedAnswer;
-    public ArrayList<String> shuffledAnswers;
+    public String selectedAnswer;  // שומרים את התשובה של המתשתמש כדי לקבוע את התשובה שלו ב radiobuttons
+    public ArrayList<String> shuffledAnswers; // משתמשים במערך כדי לשמור את התשובות כדי להציג אותם אחר כך בתשובות קודמות
 
+    // מטרה של פעולה זו היא בנאי למחלקה Question שמאפשרת לאתחל את הנתונים שיש לשאלה מסוימת כדי להציג אותה
     public Question(int id, String category, String answer1, String answer2, String answer3,
                     String correctAnswer, String questionText, String imageUri) {
         this.id = id;

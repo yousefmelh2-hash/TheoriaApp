@@ -29,11 +29,11 @@ ImageView picture;
 private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnAnswer4;
 Button btnPrevious, btnNext, btnEnd;
 RadioGroup radioGroup;
-ArrayList<Question> questions=new ArrayList<>();
+ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נתונים הזה כדי לשמור את השאלות כדי להראות אותם אחר כך
 
     HelperDB dbHelper;
     Question currentQuestion;
-    @Override
+    @Override //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_practice);
@@ -45,7 +45,7 @@ ArrayList<Question> questions=new ArrayList<>();
         }
     }
 
-    private void loadTamrurimQuestion() { // מריץ שאלה של תמרורים
+    private void loadTamrurimQuestion() { //מריץ שאלה של תמרורים, משנה את הטקסט הראשי ומוסיף תמונה ואפשרויות לתשובה
 
         currentQuestion = dbHelper.getTamrurimQuestion(); // שולפים את השאלה מהמסד נתונים
 
@@ -89,7 +89,7 @@ ArrayList<Question> questions=new ArrayList<>();
         radioBtnAnswer4.setTextColor(Color.WHITE);
     }
 
-    private void setListeners() {
+    private void setListeners() { // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     btnPrevious.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View v) {
@@ -113,14 +113,14 @@ ArrayList<Question> questions=new ArrayList<>();
 
             }
             else { // אם טוענים שאלה חדשה
-                inPreviousQuestion = false;
-                loadTamrurimQuestion();
+                inPreviousQuestion = false; // תנאי בוליאני האומר אם אנחנו בשאלה קודמת או לא
+                loadTamrurimQuestion(); // טוענים שאלת תמרורים
                 if (currentQuestion != null) {
 
-                    questions.add(currentQuestion);
+                    questions.add(currentQuestion); // מוסיפים אם השאלה למערך
 
-                    numberOfQuestions++;
-                    totalQuestions = numberOfQuestions;
+                    numberOfQuestions++; // אינדקס של השאלה
+                    totalQuestions = numberOfQuestions;  // מספר השאלות הכולל
                 }
 
             }
@@ -157,7 +157,7 @@ ArrayList<Question> questions=new ArrayList<>();
         });
 
     }
-
+// מטרה של פעולה זו היא להציג את השאלה הקודמת שהמשתמש דילג עליה או פתר אותה, היא מאתחלת את הטקסט הראשי וגם כן את התמונה של השאלה ואת האפשרויות של השאלה.
     private void loadPreviousQuestion(){
            currentQuestion = questions.get(numberOfQuestions); // 1. Get the question from the ArrayList
            tvQuestion.setText(currentQuestion.questionText);   // 2. Display the question text
@@ -237,7 +237,7 @@ ArrayList<Question> questions=new ArrayList<>();
 
 
     }
-
+    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() {
         btnPrevious=findViewById(R.id.btnPrevious);
         btnNext=findViewById(R.id.btnNext);

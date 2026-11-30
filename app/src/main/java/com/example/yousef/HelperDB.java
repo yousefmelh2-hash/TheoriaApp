@@ -26,12 +26,12 @@ public class HelperDB extends SQLiteOpenHelper {
     public static final String COL_QUESTION_TEXT = "question_text";
     public static final String COL_IMAGE_URI = "image_uri";
 
-
+// פעולה שמטרתה לאתחל את מחלקת העזר למסד נתונים ולהעתיק את קובץ מסד הנתונים המוכן שיש בתיקיית Assets
     public HelperDB(Context context) { // בנאי של המחלקה
         super(context, DB_NAME, null, DB_VERSION);
         copyDatabase(context); // Copies assets/driving_b_db.db to the device on first run
     }
-    // מעתיקים את המסד נתונים שכבר יש לנו
+    // פעולה שנועדה כדי להעתיק את הקובץ מסד נתונים שיש בתיקיית Assets אל תוך האפלקיציה
     private void copyDatabase(Context context) {
         File dbFile = context.getDatabasePath(DB_NAME); // מקבל את הנתיב שבו האפליקציה שומרת את מסד הנתונים שלה
         if (dbFile.exists()) return; // אם מסד הנתונים כבר קיים במכשיר, אין צורך להעתיק אותו שוב
@@ -55,26 +55,27 @@ public class HelperDB extends SQLiteOpenHelper {
             e.printStackTrace(); // מדפיס את פרטי השגיאה אם קרתה בעיה בקריאה או בכתיבה של הקובץ
         }
     }
+    // המטרה של המתודה זה ללמש מתודה מופשטת חובה של המחלקה SQLiteOpenHelper (פעולה שחייבת להיות קיימת)
     @Override
-    public void onCreate(SQLiteDatabase db) { //העפולה ריקה כי כבר העתקנו את כל הטבלות למסד נתונים, פעולה זה חייבת להיות קיימת
+    public void onCreate(SQLiteDatabase db) {
     }
 
-    // 1. תמרורים
+    // פעולה המחזירה שאלה אקראית בנושא תמרורים
     public Question getTamrurimQuestion() {
         return getRandomQuestionByCategory("תמרורים");
-    } // שאלה של תמרורים
+    }
 
-    // 2. חוקי התנועה
+    // פעולה המחזירה שאלה אקראית בנושא חוקי התנועה
     public Question getHukeiHatnuaQuestion() { // שאלה של עוקח התנועה
         return getRandomQuestionByCategory("חוקי התנועה");
     }
 
-    // 3. בטיחות בדרכים
+    // פעולה המחזירה שאלה אקראית בנושא בטיחות בדרכים
     public Question getBetihutBadrachimQuestion() { //  שאלה של בטיחות בדרכים
         return getRandomQuestionByCategory("בטיחות בדרכים");
     }
 
-    // 4. הכרה לאוטו
+    // פעולה המחזירה שאלה אקראית בנושא הכרת הרכב
     public Question getHakaratHarechevQuestion() { // שאלה של הכרת הרכב
         return getRandomQuestionByCategory("הכרה לאוטו");
     }
@@ -105,7 +106,7 @@ public class HelperDB extends SQLiteOpenHelper {
         return q;
     }
 
-    @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { // מתודה לעדכון מסד נתונים אבל במקרה שלי לא קריטי
+    @Override  // מתודה לעדכון מסד נתונים אבל במקרה שלי לא קריטי
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
     }
 }

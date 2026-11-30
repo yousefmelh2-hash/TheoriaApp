@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity {
 Button btnPractice, btnStats,  btnSimulation, btnSettings;
     Intent intent;
+    //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -19,7 +20,7 @@ Button btnPractice, btnStats,  btnSimulation, btnSettings;
         initComponents();
         setListeners();
     }
-
+// מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
 
         btnSimulation.setOnClickListener(new View.OnClickListener() {
@@ -51,21 +52,21 @@ Button btnPractice, btnStats,  btnSimulation, btnSettings;
             }
         });
     }
-    @Override
+    @Override // המטרה של המתודה זה ליצור ולהציג את התפריט העליון
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.app_menuhelp, menu); // Inflate the menu
         return true;
     }
-    @Override
+    @Override // המטרה של המתודה הוא לטפל בלחיצה של המשתמש על פריט בתוך התפריט
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.menu_contactme) {
             /*Intent intent = new Intent(this, TipsActivity.class);*/
             //   startActivity(intent);
             return true;
         }
-        return super.onOptionsItemSelected(item); // Handle other menu items if needed
+        return super.onOptionsItemSelected(item); // מעביר את הטיפול אל מחלקת האב AppCompatActivity כאשר לא טופל בפריט או שלא הוצב לו תנאי
     }
-
+// מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() { // חיבור רכיבים ל-XML
         btnSettings=findViewById(R.id.btnSettings);
         btnPractice =findViewById(R.id.btnTrain);

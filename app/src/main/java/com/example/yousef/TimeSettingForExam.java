@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class TimeSettingForExam extends AppCompatActivity {
     Button btnCustomTime, btnContinue, btn40mins, btn20mins, btn10mins, btn15mins;
     int time;
+    //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,7 +24,7 @@ public class TimeSettingForExam extends AppCompatActivity {
         initComponents();
         setListeners();
     }
-
+    // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
         btnCustomTime.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -32,7 +33,7 @@ public class TimeSettingForExam extends AppCompatActivity {
             }
         });
     }
-
+    // מטרה של פעולה זו היא להציג חלון של AlertDialog שמאפשר למשתמש לבחור זמן לבחינה שלו באמצעות Numberpicker בין 8 ל 60 דקות וברירת מחדל של 40 דקות, הזמן שנבחר מוצג ב Toast
     private void openTimeDialog() {
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_set_time, null);
         NumberPicker minutePicker = dialogView.findViewById(R.id.dialogNumberPicker);
@@ -52,10 +53,12 @@ public class TimeSettingForExam extends AppCompatActivity {
                 })
                 .show();
     }
+    //פעולה שמטרתה היא לשמור את הזמן הסופי שבחר המשתמש כדי להשתמש בו בבחינה
     private void onTimeSelected(int minutes) {
         time = minutes;
     }
-    private void initComponents() {
+
+    private void initComponents() {   // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
         btnCustomTime = findViewById(R.id.btnCustomTime);
         btnContinue = findViewById(R.id.btnContinue);
         btn40mins = findViewById(R.id.btn40mins);

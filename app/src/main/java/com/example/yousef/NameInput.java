@@ -16,6 +16,7 @@ public class NameInput extends AppCompatActivity {
 Button continueButton;
 EditText nameEt;
 VideoView videoView;
+    //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים וגם כן לאתחל את הסרטון
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,7 +25,7 @@ VideoView videoView;
         startVideo();
         buttonListener();
     }
-
+    //  מטרה של פעולה זו היא לטפל בלחיצה של המשתמש על הכפתור שיש במסך וגם כן לשמור את שמו ולגרום להודעת Toast
     private void buttonListener() {
         continueButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -44,7 +45,7 @@ VideoView videoView;
             }
         });
     }
-
+// מטרה של פעולה זו היא לאתחל אל הסרטון שיש ברקע כדילהציג אותו
     private void startVideo() {
 
         videoView.setVideoURI(Uri.parse(
@@ -52,11 +53,11 @@ VideoView videoView;
         ));
 
         videoView.setOnPreparedListener(mp -> { // launch when the video is ready for playing
-            mp.setLooping(true);
+            mp.setLooping(true); // פעולה המאפשרת חזרות אין סופיות על הסרטון
             videoView.start();
         });
     }
-
+    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() {
         continueButton=findViewById(R.id.continueButton);
         nameEt=findViewById(R.id.nameEt);
