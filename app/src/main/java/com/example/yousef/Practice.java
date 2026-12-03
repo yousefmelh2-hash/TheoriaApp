@@ -1,5 +1,6 @@
 package com.example.yousef;
 
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -17,19 +18,18 @@ import com.bumptech.glide.Glide;
 import java.util.ArrayList;
 import java.util.Collections;
 
+
 public class Practice extends AppCompatActivity {
-private Boolean doneFirstQuestion=false;
     private  int totalQuestions=0;
-private boolean inPreviousQuestion =false;
 private int numberOfQuestions =0;
 
-TextView tvQuestion;
+    private TextView tvQuestion;
 private String currentCorrectAnswer;
-ImageView picture;
+    private ImageView picture;
 private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnAnswer4;
-Button btnPrevious, btnNext, btnEnd;
-RadioGroup radioGroup;
-ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נתונים הזה כדי לשמור את השאלות כדי להראות אותם אחר כך
+    private Button btnPrevious, btnNext, btnEnd;
+    private RadioGroup radioGroup;
+    private ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נתונים הזה כדי לשמור את השאלות כדי להראות אותם אחר כך
 
     HelperDB dbHelper;
     Question currentQuestion;
@@ -98,7 +98,6 @@ ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נ
             }
             else {
                 numberOfQuestions--; // ה- INDEX של השאלה יורד
-                inPreviousQuestion =true; // משתנה בוליאני שבודק אם אנחנו בשאלה קודמת
                 loadPreviousQuestion(); // מפעילים את השאלה הקודמת
 
             }
@@ -113,7 +112,6 @@ ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נ
 
             }
             else { // אם טוענים שאלה חדשה
-                inPreviousQuestion = false; // תנאי בוליאני האומר אם אנחנו בשאלה קודמת או לא
                 loadTamrurimQuestion(); // טוענים שאלת תמרורים
                 if (currentQuestion != null) {
 

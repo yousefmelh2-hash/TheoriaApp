@@ -10,8 +10,8 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-Button btnPractice, btnStats,  btnSimulation, btnSettings;
-    Intent intent;
+    private Button btnPractice, btnStats,  btnSimulation, btnSettings;
+    private  Intent intent;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {

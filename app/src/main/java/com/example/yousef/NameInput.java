@@ -13,9 +13,9 @@ import android.widget.VideoView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class NameInput extends AppCompatActivity {
-Button continueButton;
-EditText nameEt;
-VideoView videoView;
+    private Button continueButton;
+    private EditText nameEt;
+    private VideoView videoView;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים וגם כן לאתחל את הסרטון
     @Override
     protected void onCreate(Bundle savedInstanceState) {
