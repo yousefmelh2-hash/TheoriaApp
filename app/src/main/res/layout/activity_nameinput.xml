@@ -11,7 +11,7 @@
         android:id="@+id/videoView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#40000000"
+        android:background="#1A000000"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -19,73 +19,59 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="1.0" />
 
+
     <TextView
         android:id="@+id/textView"
-        android:layout_width="325dp"
-        android:layout_height="105dp"
+        android:layout_width="319dp"
+        android:layout_height="67dp"
         android:fontFamily="@font/montserratboldfont"
         android:gravity="center"
         android:shadowColor="@color/black"
         android:text="Welcome to the Theory driving learning App!"
         android:textColor="#FFFFFF"
-        android:textSize="23dp"
+        android:textSize="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.395"
+        app:layout_constraintHorizontal_bias="0.565"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.073" />
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="216dp"
-        android:layout_height="59dp"
-        android:fontFamily="@font/montserratboldfont"
-        android:gravity="center"
-        android:text="please enter your name"
-        android:textColor="#FFFFFF"
-        android:textSize="25dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.466"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.339" />
+        app:layout_constraintVertical_bias="0.257" />
 
     <TextView
         android:id="@+id/textView4"
-        android:layout_width="392dp"
-        android:layout_height="30dp"
+        android:layout_width="324dp"
+        android:layout_height="22dp"
         android:fontFamily="@font/poppinsmediumfont"
         android:gravity="center"
-        android:text="You can change your name later in Settings"
+        android:text="You can change your name later"
         android:textColor="#EEEEEE"
-        android:textSize="17dp"
+        android:textSize="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.473"
+        app:layout_constraintHorizontal_bias="0.471"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.512" />
+        app:layout_constraintVertical_bias="0.476" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/continueButton"
-        android:layout_width="245dp"
-        android:layout_height="48dp"
-        android:backgroundTint="#10BFAE"
+        android:layout_width="320dp"
+        android:layout_height="57dp"
+        android:background="@drawable/transparent_rounded_button"
         android:text="Continue"
-        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.475"
+        app:layout_constraintHorizontal_bias="0.505"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.765" />
+        app:layout_constraintVertical_bias="0.534" />
 
     <EditText
         android:id="@+id/nameEt"
-        android:layout_width="237dp"
-        android:layout_height="46dp"
+        android:layout_width="307dp"
+        android:layout_height="45dp"
         android:background="@drawable/name_input_background"
         android:ems="10"
         android:hint="Name"
@@ -100,7 +86,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.445" />
+        app:layout_constraintVertical_bias="0.413" />
 
     <EditText
         android:id="@+id/editTextDate"
@@ -110,10 +96,10 @@
         android:inputType="date"
         app:layout_constraintBottom_toBottomOf="@+id/videoView"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.432"
+        app:layout_constraintHorizontal_bias="0.079"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.661" />
+        app:layout_constraintVertical_bias="0.081" />
 
     <CheckBox
         android:id="@+id/notificationsSwitch"
@@ -122,10 +108,10 @@
         android:text="Notification"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.453"
+        app:layout_constraintHorizontal_bias="0.851"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.581" />
+        app:layout_constraintVertical_bias="0.052" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

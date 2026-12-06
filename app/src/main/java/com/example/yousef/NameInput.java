@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.MediaController;
 import android.widget.Toast;
 import android.widget.VideoView;
 
@@ -41,15 +40,16 @@ public class NameInput extends AppCompatActivity {
                 Intent intent=new Intent(NameInput.this,MainActivity.class);
                 intent.putExtra("name",name);
                 startActivity(intent);
+                finish();
                }
             }
         });
     }
-// מטרה של פעולה זו היא לאתחל אל הסרטון שיש ברקע כדילהציג אותו
+// מטרה של פעולה זו היא לאתחל אל הסרטון שיש ברקע כדי להציג אותו
     private void startVideo() {
 
         videoView.setVideoURI(Uri.parse(
-                "android.resource://" + getPackageName() + "/" + R.raw.vidd
+                "android.resource://" + getPackageName() + "/" + R.raw.racecars
         ));
 
         videoView.setOnPreparedListener(mp -> { // launch when the video is ready for playing

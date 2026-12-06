@@ -1,17 +1,20 @@
 package com.example.yousef;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.VideoView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
     private Button btnPractice, btnStats,  btnSimulation, btnSettings;
     private  Intent intent;
+    private VideoView videoView;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         initComponents();
         setListeners();
+        startVideo();
     }
 // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
@@ -66,11 +70,25 @@ public class MainActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item); // מעביר את הטיפול אל מחלקת האב AppCompatActivity כאשר לא טופל בפריט או שלא הוצב לו תנאי
     }
+    // מטרה של פעולה זו היא לאתחל אל הסרטון שיש ברקע כדי להציג אותו
+    private void startVideo() {
+
+        videoView.setVideoURI(Uri.parse(
+                "android.resource://" + getPackageName() + "/" + R.raw.drivingcar
+        ));
+
+        videoView.setOnPreparedListener(mp -> { // launch when the video is ready for playing
+            mp.setLooping(true); // פעולה המאפשרת חזרות אין סופיות על הסרטון
+            videoView.start();
+        });
+    }
+
 // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() { // חיבור רכיבים ל-XML
         btnSettings=findViewById(R.id.btnSettings);
         btnPractice =findViewById(R.id.btnTrain);
         btnStats=findViewById(R.id.btnStats);
         btnSimulation=findViewById(R.id.btnSimulation);
+        videoView=findViewById(R.id.videoView);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.yousef;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -26,6 +27,14 @@ public class TimeSettingForExam extends AppCompatActivity {
     }
     // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
+        btnContinue.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                intent.putExtra("time", time);
+                startActivity(intent);
+            }
+        });
         btnCustomTime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -42,6 +51,7 @@ public class TimeSettingForExam extends AppCompatActivity {
         minutePicker.setMaxValue(60);    // Set minimum and maximum minutes
         minutePicker.setValue(40);
         new AlertDialog.Builder(this)
+                .setTitle("Choose time in minutes")
                 .setView(dialogView)
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Save", (dialog, which) -> {
