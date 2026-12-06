@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
         btnPractice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                intent =new Intent(MainActivity.this, Practice.class);
+                intent =new Intent(MainActivity.this, SetPracticeType.class);
                 startActivity(intent);
             }
         });

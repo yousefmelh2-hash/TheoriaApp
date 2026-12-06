@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,7 +25,7 @@ private  String practiceType;
     }
 
     private void initComponents() {
-        btnTamrurim=findViewById(R.id.btnTrain);
+        btnTamrurim=findViewById(R.id.btnTamrurim);
         btnHukeiHatnuah=findViewById(R.id.btnHukeiHatnuah);
         btnBetehutBadrachim=findViewById(R.id.btnBetehutBadrachim);
         btnHakaratHarechev=findViewById(R.id.btnHakaratHarechev);
@@ -34,8 +35,8 @@ private  String practiceType;
         btnTamrurim.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                practiceType="תמרורים";
                 Intent intent=new Intent(SetPracticeType.this, Practice.class);
-                practiceType="tamrurim";
                 intent.putExtra("practiceType",practiceType);
                 startActivity(intent);
             }
@@ -45,8 +46,8 @@ private  String practiceType;
             @Override
             public void onClick(View view) {
                 Intent intent=new Intent(SetPracticeType.this, Practice.class);
-                practiceType="HukeiHatnuah";
-                intent.putExtra("HukeiHatnuah",practiceType);
+                practiceType="חוקי התנועה";
+                intent.putExtra("practiceType",practiceType);
                 startActivity(intent);
             }
         });
@@ -54,8 +55,8 @@ private  String practiceType;
             @Override
             public void onClick(View view) {
                 Intent intent=new Intent(SetPracticeType.this, Practice.class);
-                practiceType="BetehutBadrachim";
-                intent.putExtra("BetehutBadrachim",practiceType);
+                practiceType="בטיחות בדרכים";
+                intent.putExtra("practiceType",practiceType);
                 startActivity(intent);
             }
         });
@@ -63,8 +64,8 @@ private  String practiceType;
             @Override
             public void onClick(View view) {
                 Intent intent=new Intent(SetPracticeType.this, Practice.class);
-                practiceType="HakaratHarechev";
-                intent.putExtra("HakaratHarechev",practiceType);
+                practiceType="הכרת הרכב";
+                intent.putExtra("practiceType",practiceType);
                 startActivity(intent);
             }
         });

@@ -33,21 +33,89 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
     HelperDB dbHelper;
     Question currentQuestion;
+    String practiceType;
     @Override //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_practice);
        initComponents();
        setListeners();
-       loadTamrurimQuestion();
+       loadPracticeQuestion();
         if (currentQuestion != null) {
             questions.add(currentQuestion); // שומרים את השאלה הראשונה
         }
     }
 
-    private void loadTamrurimQuestion() { //מריץ שאלה של תמרורים, משנה את הטקסט הראשי ומוסיף תמונה ואפשרויות לתשובה
+    private void setListeners() { // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
+        btnPrevious.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (numberOfQuestions==0 ){
+                    Toast.makeText(Practice.this, "אי אפשר לחזור, כי לא פתרת שאלה קודמת", Toast.LENGTH_SHORT).show();
+                }
+                else {
+                    numberOfQuestions--; // ה- INDEX של השאלה יורד
+                    loadPreviousQuestion(); // מפעילים את השאלה הקודמת
 
-        currentQuestion = dbHelper.getTamrurimQuestion(); // שולפים את השאלה מהמסד נתונים
+                }
+            }
+        });
+        btnNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
+                    numberOfQuestions++;
+                    loadPreviousQuestion();
+
+                }
+                else { // אם טוענים שאלה חדשה
+                    loadPracticeQuestion(); // טוענים שאלת תמרורים
+                    if (currentQuestion != null) {
+
+                        questions.add(currentQuestion); // מוסיפים אם השאלה למערך
+
+                        numberOfQuestions++; // אינדקס של השאלה
+                        totalQuestions = numberOfQuestions;  // מספר השאלות הכולל
+                    }
+
+                }
+            }
+        });
+
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+
+
+                RadioButton selectedRadioButton = findViewById(checkedId); // בודקים את הכפתור שנלחץ
+
+
+                // הבדיקה הזו חשובה כי clearCheck() מפעיל את המאזין עם null
+                if (selectedRadioButton != null) {
+                    currentQuestion.selectedAnswer = selectedRadioButton.getText().toString(); // שומרים את התשובה הנכונה
+                    // אם צדק - ירוק, אם טעה - אדום
+                    if (selectedRadioButton.getText().toString().equals(currentCorrectAnswer)) {
+                        selectedRadioButton.setTextColor(Color.GREEN);
+
+                    } else {
+                        selectedRadioButton.setTextColor(Color.RED);
+                    }
+
+                    // צובע את התשובה הנכונה בירוק (למקרה שטעה)
+                    if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer1.setTextColor(Color.GREEN);
+                    if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer2.setTextColor(Color.GREEN);
+                    if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer3.setTextColor(Color.GREEN);
+                    if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer4.setTextColor(Color.GREEN);
+
+                }
+            }
+        });
+
+    }
+
+    private void loadPracticeQuestion() { //מריץ שאלה של תמרורים, משנה את הטקסט הראשי ומוסיף תמונה ואפשרויות לתשובה
+
+        currentQuestion = dbHelper.getQuestionByName(practiceType); // שולפים את השאלה מהמסד נתונים
 
         if (currentQuestion != null) {
             tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
@@ -89,72 +157,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
         radioBtnAnswer4.setTextColor(Color.WHITE);
     }
 
-    private void setListeners() { // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
-    btnPrevious.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            if (numberOfQuestions==0 ){
-                Toast.makeText(Practice.this, "אי אפשר לחזור, כי לא פתרת שאלה קודמת", Toast.LENGTH_SHORT).show();
-            }
-            else {
-                numberOfQuestions--; // ה- INDEX של השאלה יורד
-                loadPreviousQuestion(); // מפעילים את השאלה הקודמת
 
-            }
-        }
-    });
-    btnNext.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
-                numberOfQuestions++;
-                loadPreviousQuestion();
-
-            }
-            else { // אם טוענים שאלה חדשה
-                loadTamrurimQuestion(); // טוענים שאלת תמרורים
-                if (currentQuestion != null) {
-
-                    questions.add(currentQuestion); // מוסיפים אם השאלה למערך
-
-                    numberOfQuestions++; // אינדקס של השאלה
-                    totalQuestions = numberOfQuestions;  // מספר השאלות הכולל
-                }
-
-            }
-        }
-    });
-
-        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup group, int checkedId) {
-
-
-                RadioButton selectedRadioButton = findViewById(checkedId); // בודקים את הכפתור שנלחץ
-
-
-                // הבדיקה הזו חשובה כי clearCheck() מפעיל את המאזין עם null
-                if (selectedRadioButton != null) {
-                    currentQuestion.selectedAnswer = selectedRadioButton.getText().toString(); // שומרים את התשובה הנכונה
-                    // אם צדק - ירוק, אם טעה - אדום
-                    if (selectedRadioButton.getText().toString().equals(currentCorrectAnswer)) {
-                        selectedRadioButton.setTextColor(Color.GREEN);
-
-                    } else {
-                        selectedRadioButton.setTextColor(Color.RED);
-                    }
-
-                    // צובע את התשובה הנכונה בירוק (למקרה שטעה)
-                    if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer1.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer2.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer3.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer4.setTextColor(Color.GREEN);
-
-                }
-            }
-        });
-
-    }
 // מטרה של פעולה זו היא להציג את השאלה הקודמת שהמשתמש דילג עליה או פתר אותה, היא מאתחלת את הטקסט הראשי וגם כן את התמונה של השאלה ואת האפשרויות של השאלה.
     private void loadPreviousQuestion(){
            currentQuestion = questions.get(numberOfQuestions); // 1. Get the question from the ArrayList
@@ -235,24 +238,23 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
 
     }
+
     // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() {
         btnPrevious=findViewById(R.id.btnPrevious);
         btnNext=findViewById(R.id.btnNext);
         btnEnd=findViewById(R.id.btnEnd);
         radioGroup=findViewById(R.id.radioGroup);
-        radioBtnAnswer1 = (RadioButton) radioGroup.getChildAt(0);
-        radioBtnAnswer2 = (RadioButton) radioGroup.getChildAt(1);
-        radioBtnAnswer3 = (RadioButton) radioGroup.getChildAt(2);
         tvQuestion = findViewById(R.id.tvQuestion);
-        radioBtnAnswer4 = (RadioButton) radioGroup.getChildAt(3);
         picture=findViewById(R.id.picture);
         dbHelper = new HelperDB(this);
+
         // הצבת התשובות המעורבבות בכפתורי הרדיו
         radioBtnAnswer1 = (RadioButton) radioGroup.getChildAt(0);
         radioBtnAnswer2 = (RadioButton) radioGroup.getChildAt(1);
         radioBtnAnswer3 = (RadioButton) radioGroup.getChildAt(2);
         radioBtnAnswer4 = (RadioButton) radioGroup.getChildAt(3);
+        practiceType = getIntent().getStringExtra("practiceType");
 
     }
 }

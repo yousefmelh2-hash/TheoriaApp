@@ -60,25 +60,9 @@ public class HelperDB extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
     }
+    public Question getQuestionByName(String name) {
+        return getRandomQuestionByCategory(name);
 
-    // פעולה המחזירה שאלה אקראית בנושא תמרורים
-    public Question getTamrurimQuestion() {
-        return getRandomQuestionByCategory("תמרורים");
-    }
-
-    // פעולה המחזירה שאלה אקראית בנושא חוקי התנועה
-    public Question getHukeiHatnuaQuestion() { // שאלה של עוקח התנועה
-        return getRandomQuestionByCategory("חוקי התנועה");
-    }
-
-    // פעולה המחזירה שאלה אקראית בנושא בטיחות בדרכים
-    public Question getBetihutBadrachimQuestion() { //  שאלה של בטיחות בדרכים
-        return getRandomQuestionByCategory("בטיחות בדרכים");
-    }
-
-    // פעולה המחזירה שאלה אקראית בנושא הכרת הרכב
-    public Question getHakaratHarechevQuestion() { // שאלה של הכרת הרכב
-        return getRandomQuestionByCategory("הכרה לאוטו");
     }
 
     // מתודת עזר פנימית השולפת שאלה אקראית לפי שם קטגוריה
