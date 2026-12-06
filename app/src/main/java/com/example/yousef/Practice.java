@@ -239,7 +239,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
     }
 
-    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
+    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולקבל נתונים מהמסך הקודם
     private void initComponents() {
         btnPrevious=findViewById(R.id.btnPrevious);
         btnNext=findViewById(R.id.btnNext);

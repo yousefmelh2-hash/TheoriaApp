@@ -19,14 +19,14 @@
         android:gravity="center"
         android:minHeight="60dp"
         android:text=""
-        android:textSize="25dp"
+        android:textSize="20dp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.126" />
+        app:layout_constraintVertical_bias="0.083" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnPrevious"
@@ -75,15 +75,15 @@
 
     <RadioGroup
         android:id="@+id/radioGroup"
-        android:layout_width="238dp"
-        android:layout_height="232dp"
+        android:layout_width="249dp"
+        android:layout_height="196dp"
         android:layoutDirection="rtl"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.138"
+        app:layout_constraintHorizontal_bias="0.191"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.647">
+        app:layout_constraintVertical_bias="0.656">
 
         <RadioButton
             android:id="@+id/radioBtnAnswer1"
@@ -106,20 +106,22 @@
         <RadioButton
             android:id="@+id/radioBtnAnswerCorrect"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="53dp"
             android:text="RadioButton" />
     </RadioGroup>
 
     <ImageView
         android:id="@+id/picture"
-        android:layout_width="300dp"
-        android:layout_height="200dp"
-        android:layout_marginTop="4dp"
-        android:scaleType="centerInside"
+        android:layout_width="364dp"
+        android:layout_height="202dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.495"
+        app:layout_constraintHorizontal_bias="0.659"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvQuestion"
+        app:layout_constraintVertical_bias="0.046"
         tools:srcCompat="@tools:sample/avatars" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

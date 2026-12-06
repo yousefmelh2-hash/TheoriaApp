@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class SetPracticeType extends AppCompatActivity {
 private Button btnTamrurim, btnHukeiHatnuah, btnBetehutBadrachim, btnHakaratHarechev;
 private  String practiceType;
-
+    //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,15 +23,16 @@ private  String practiceType;
         initComponents();
         setListeners();
     }
-
+    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() {
         btnTamrurim=findViewById(R.id.btnTamrurim);
         btnHukeiHatnuah=findViewById(R.id.btnHukeiHatnuah);
         btnBetehutBadrachim=findViewById(R.id.btnBetehutBadrachim);
         btnHakaratHarechev=findViewById(R.id.btnHakaratHarechev);
     }
-
+    // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
+        // מטרה של כפתור זו היא להעביר את המשתמש למסך הבא וכך הוא בחר את הנושא תמרורים
         btnTamrurim.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -41,7 +42,7 @@ private  String practiceType;
                 startActivity(intent);
             }
         });
-
+        // מטרה של כפתור זו היא להעביר את המשתמש למסך הבא וכך הוא בחר את הנושא חוקי תנועה
         btnHukeiHatnuah.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -51,6 +52,7 @@ private  String practiceType;
                 startActivity(intent);
             }
         });
+        // מטרה של כפתור זו היא להעביר את המשתמש למסך הבא וכך הוא בחר את הנושא בטיחות בדרכים
         btnBetehutBadrachim.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -60,6 +62,7 @@ private  String practiceType;
                 startActivity(intent);
             }
         });
+        // מטרה של כפתור זו היא להעביר את המשתמש למסך הבא וכך הוא בחר את הנושא הכרת הרכב
         btnHakaratHarechev.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

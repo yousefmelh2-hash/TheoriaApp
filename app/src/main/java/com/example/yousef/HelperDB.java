@@ -60,6 +60,7 @@ public class HelperDB extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
     }
+    // פעולה המחזריה שאלה אקראית לפי הנושא שבחר המשתמש
     public Question getQuestionByName(String name) {
         return getRandomQuestionByCategory(name);
 
