@@ -26,6 +26,7 @@ TextView tvName;
         initComponents();
         setListeners();
     }
+// מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
 
     private void setListeners() {
         tvName.setText("hi "+manager.getName());

@@ -45,5 +45,10 @@ public String getName(){
     public String getExamDate() {
         return prefs.getString(KEY_DATE, "30/11/2027");
     }
+    // מטרה של פעולה זו היא לבדוק אם כבר יש למשתמש שם כדי שהמסך הראשון לא יופיע שוב
+    public boolean hasName() {
+        String savedName = prefs.getString(KEY_NAME, "");
+        return savedName != null && !savedName.trim().isEmpty();
+    }
 }
 

@@ -25,6 +25,13 @@ public class NameInput extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nameinput);
         initComponents();
+        if (manager.hasName()) { //בודקים אם יש כבר למשתמש שם
+            Intent intent = new Intent(NameInput.this, MainActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         startVideo();
         buttonListener();
     }
