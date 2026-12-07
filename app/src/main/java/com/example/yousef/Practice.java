@@ -115,7 +115,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
     private void loadPracticeQuestion() { //מריץ שאלה של תמרורים, משנה את הטקסט הראשי ומוסיף תמונה ואפשרויות לתשובה
 
-        currentQuestion = dbHelper.getQuestionByName(practiceType); // שולפים את השאלה מהמסד נתונים
+        currentQuestion = dbHelper.getQuestionByName(practiceType, questions); // שולפים את השאלה מהמסד נתונים
 
         if (currentQuestion != null) {
             tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה

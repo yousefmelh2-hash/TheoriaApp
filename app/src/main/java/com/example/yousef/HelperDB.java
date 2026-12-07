@@ -11,6 +11,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 
 public class HelperDB extends SQLiteOpenHelper {
     private static final String DB_NAME = "driving_b_db.db";
@@ -61,25 +62,50 @@ public class HelperDB extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
     }
     // פעולה המחזריה שאלה אקראית לפי הנושא שבחר המשתמש
-    public Question getQuestionByName(String name) {
-        return getRandomQuestionByCategory(name);
+    public Question getQuestionByName(String name, ArrayList<Question> questions) {
+        return getRandomQuestionByCategory(name, questions);
 
     }
 
-    // מתודת עזר פנימית השולפת שאלה אקראית לפי שם קטגוריה
-    private Question getRandomQuestionByCategory(String categoryName) {
+    // שולף שאלה אקראית לפי קטגוריה, ומדלג על שאלות שכבר נמצאות ברשימה questions
+    private Question getRandomQuestionByCategory(String categoryName, ArrayList<Question> questions) {
         SQLiteDatabase db = this.getReadableDatabase();
         Question q = null;
 
-        Cursor cursor = db.rawQuery(
-                "SELECT * FROM " + TABLE_QUESTIONS + " WHERE " + COL_CATEGORY + " = ? ORDER BY RANDOM() LIMIT 1", //מיון רנדומלי של השורות
-                new String[]{categoryName} // גודל מערך לפי מספר קריטריונים
-        );
+        String query = "SELECT * FROM " + TABLE_QUESTIONS + " WHERE " + COL_CATEGORY + " = ?"; // בסיס הפקודה של ה- SQL
+        ArrayList<String> args = new ArrayList<>();
+        args.add(categoryName); // מכניסים את שם הנושא למערך כדי לשים אותו אחר כך בפקודה של ה-SQL
 
-        if (cursor.moveToFirst()) { //בודק אם הוחזרה שאלה
+        // אם כבר יש שאלות ברשימה, נוסיף תנאי שלא יבחר את ה-id שלהן שוב
+        if (questions != null && !questions.isEmpty()) {
+            String idsList = ""; // כאן נבנה רשימה של מזהים מופרדים בפסיק, למשל: 1,5,12
+
+            for (int i = 0; i < questions.size(); i++) {
+                Question oldQuestion = questions.get(i);
+                if (oldQuestion != null) {
+                    if (!idsList.isEmpty()) {
+                        idsList = idsList + ","; // מוסיפים פסיק בין מספר למספר
+                    }
+                    idsList = idsList + oldQuestion.id; // מוסיפים את ה-id של השאלה שכבר הופיעה
+                }
+            }
+
+            // מוסיפים לשאילתה: וגם שה-id לא נמצא ברשימת השאלות שכבר הופיעו
+            if (!idsList.isEmpty()) {
+                query = query + " AND " + COL_ID + " NOT IN (" + idsList + ")";
+            }
+        }
+
+        // ממיינים באקראי ולוקחים שאלה אחת בלבד
+        query = query + " ORDER BY RANDOM() LIMIT 1";
+
+        // מריצים את השאילתה עם המערך args (מחליף את ה-? הראשון ב-categoryName)
+        Cursor cursor = db.rawQuery(query, args.toArray(new String[0])); // פקודה ואחר כך קרטריון
+
+        if (cursor.moveToFirst()) { // הולכים לשורה הראשונה
             q = new Question(
-                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)), // מקבלים את המידע עבור השאלה
-                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)), //   getColumnIndexOrThrow מקבלים את המידע על השאלה או זורקים שגיאה
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_1)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_2)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_ANSWER_3)),
@@ -88,6 +114,7 @@ public class HelperDB extends SQLiteOpenHelper {
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_IMAGE_URI))
             );
         }
+
         cursor.close();
         return q;
     }
