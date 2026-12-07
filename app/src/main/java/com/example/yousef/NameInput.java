@@ -1,6 +1,7 @@
 package com.example.yousef;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,9 @@ public class NameInput extends AppCompatActivity {
     private Button continueButton;
     private EditText nameEt;
     private VideoView videoView;
+    private String name;
+    private PrefsManager manager;
+
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים וגם כן לאתחל את הסרטון
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,19 +28,25 @@ public class NameInput extends AppCompatActivity {
         startVideo();
         buttonListener();
     }
+// מטרה של פעולה זו היא לשמור את השם של המשתמש לתוך SharedPrefrences
+
+
     //  מטרה של פעולה זו היא לטפל בלחיצה של המשתמש על הכפתור שיש במסך וגם כן לשמור את שמו ולגרום להודעת Toast
     private void buttonListener() {
         continueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String name=nameEt.getText().toString();
+                name=nameEt.getText().toString().trim();
                 if (name.isEmpty()){
                     if (name.isEmpty()) {
                         nameEt.setError("The name cannot be empty.");
                         nameEt.requestFocus(); // Brings focus directly to the invalid field
                     }
                 }
-               else{ Toast.makeText(NameInput.this, "Welcome "+name, Toast.LENGTH_SHORT).show();
+               else{
+
+               manager.saveName(name);
+               Toast.makeText(NameInput.this, "Welcome "+name, Toast.LENGTH_SHORT).show();
                 Intent intent=new Intent(NameInput.this,MainActivity.class);
                 intent.putExtra("name",name);
                 startActivity(intent);
@@ -57,8 +67,9 @@ public class NameInput extends AppCompatActivity {
             videoView.start();
         });
     }
-    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
+    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
     private void initComponents() {
+        manager = new PrefsManager(this);
         continueButton=findViewById(R.id.continueButton);
         nameEt=findViewById(R.id.nameEt);
         videoView=findViewById(R.id.videoView);

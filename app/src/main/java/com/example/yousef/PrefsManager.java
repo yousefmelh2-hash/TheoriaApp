@@ -15,23 +15,35 @@ public class PrefsManager {
         prefs = context.getSharedPreferences("MySettings", Context.MODE_PRIVATE); // the data is only stored in this app and cannot be accessed by other apps
     }
     // מטרה של פעולה זו היא לשמור את השם של המשתמש
-    public void name(String name){
+    public void saveName(String name){
         SharedPreferences.Editor editor = prefs.edit();
         editor.putString(KEY_NAME, name);
         editor.apply();
     }
     // מטרה של פעולה זו היא לשמור אם המשתמש רוצה התראות או לא.
-    public void notifications(boolean notifications){
+    public void saveNotificationsStatus(boolean notifications){
         SharedPreferences.Editor editor = prefs.edit();
         editor.putBoolean(NOTIFICATIONS, notifications);
         editor.apply();
     }
     // שומר תאריך כמחרוזת (למשל "30/11/2026")
-    public void saveDate(String date) {
+    public void saveExamDate(String date) {
         SharedPreferences.Editor editor = prefs.edit();
         editor.putString(KEY_DATE, date);
         editor.apply();
     }
+    // מטרה של פעולה זו היא להחזיר את השם של המשתמש
+public String getName(){
 
-
+        return prefs.getString(KEY_NAME, "אורח");
+    }
+    // מטרה של פעולה זו היא להחזיר אם המשתמש הפעיל התראות או לא
+    public Boolean getNotificationsStatus(){
+        return prefs.getBoolean(NOTIFICATIONS,true);
+    }
+    // מטרה של פעולה זו היא להחזיר את התאריך של הבחינה של המשתמש
+    public String getExamDate() {
+        return prefs.getString(KEY_DATE, "30/11/2027");
+    }
 }
+

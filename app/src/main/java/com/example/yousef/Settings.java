@@ -1,7 +1,11 @@
 package com.example.yousef;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,15 +15,36 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Settings extends AppCompatActivity {
 private EditText etName;
+private PrefsManager manager;
+Button btnSaveName;
+TextView tvName;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
         initComponents();
+        setListeners();
     }
+
+    private void setListeners() {
+        tvName.setText("hi "+manager.getName());
+
+        btnSaveName.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String name=etName.getText().toString().trim();
+                manager.saveName(name);
+                Toast.makeText(getApplicationContext(), "Name changed to "+name, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
     private void initComponents() {
+        manager = new PrefsManager(this);
+        btnSaveName=findViewById(R.id.btnSaveName);
         etName=findViewById(R.id.etName);
+        tvName=findViewById(R.id.tvWelcome);
     }
 }

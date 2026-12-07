@@ -92,7 +92,7 @@ public class HelperDB extends SQLiteOpenHelper {
         return q;
     }
 
-    @Override  // מתודה לעדכון מסד נתונים אבל במקרה שלי לא קריטי
+    @Override  //  מתודה לעדכון מסד נתונים אבל במקרה שלי לא קריטי כי השאלות לא מתעדכנות
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
     }
 }
