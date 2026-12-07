@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class TimeSettingForExam extends AppCompatActivity {
     Button btnCustomTime, btnContinue, btn40mins, btn20mins, btn10mins, btn15mins;
-    int time;
+    int time=0;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,15 +30,52 @@ public class TimeSettingForExam extends AppCompatActivity {
         btnContinue.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                if (time == 0){Toast.makeText(TimeSettingForExam.this, "Please select a time", Toast.LENGTH_SHORT).show();}
+             else{   Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
                 intent.putExtra("time", time);
-                startActivity(intent);
+                startActivity(intent);}
             }
         });
         btnCustomTime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openTimeDialog();
+            }
+        });
+        btn15mins.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                time=15;
+                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                intent.putExtra("time", time);
+                startActivity(intent);
+            }
+        });
+        btn10mins.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                time=10;
+                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                intent.putExtra("time", time);
+                startActivity(intent);
+            }
+        });
+        btn20mins.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                time=20;
+                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                intent.putExtra("time", time);
+                startActivity(intent);
+            }
+        });
+        btn40mins.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                time=40;
+                Intent intent = new Intent(TimeSettingForExam.this, SimulationTest.class);
+                intent.putExtra("time", time);
+                startActivity(intent);
             }
         });
     }

@@ -57,7 +57,7 @@ private  String practiceType;
             @Override
             public void onClick(View view) {
                 Intent intent=new Intent(SetPracticeType.this, Practice.class);
-                practiceType="בטיחות בדרכים";
+                practiceType="בטיחות";
                 intent.putExtra("practiceType",practiceType);
                 startActivity(intent);
             }
