@@ -9,17 +9,19 @@
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnNext"
-        android:layout_width="114dp"
-        android:layout_height="73dp"
+        android:layout_width="90dp"
+        android:layout_height="85dp"
         android:background="@drawable/ic_arrow_left"
+        android:foreground="@drawable/btn_blue_frame"
+
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.053"
+        app:layout_constraintHorizontal_bias="0.074"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.896" />
+        app:layout_constraintVertical_bias="0.894" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnEnd"
@@ -37,9 +39,10 @@
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnPrevious"
-        android:layout_width="114dp"
-        android:layout_height="73dp"
+        android:layout_width="90dp"
+        android:layout_height="85dp"
         android:background="@drawable/ic_arrow_right"
+        android:foreground="@drawable/btn_blue_frame"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -47,7 +50,7 @@
         app:layout_constraintHorizontal_bias="0.946"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.896" />
+        app:layout_constraintVertical_bias="0.878" />
 
     <ImageView
         android:id="@+id/picture"
@@ -59,7 +62,7 @@
         app:layout_constraintHorizontal_bias="0.659"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.243"
+        app:layout_constraintVertical_bias="0.187"
         tools:srcCompat="@tools:sample/avatars" />
 
     <TextView
@@ -79,6 +82,70 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.1" />
+        app:layout_constraintVertical_bias="0.051" />
+
+    <TextView
+        android:id="@+id/tvTime"
+        android:layout_width="97dp"
+        android:layout_height="43dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="46dp"
+        android:fontFamily="@font/poppinsmediumfont"
+        android:gravity="center"
+        android:minHeight="60dp"
+        android:text=""
+        android:textSize="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.024" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="351dp"
+        android:layout_height="224dp"
+        android:layoutDirection="rtl"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.205"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.64">
+
+        <RadioButton
+            android:id="@+id/radioBtnAnswer1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@android:color/darker_gray"
+            android:foreground="@drawable/radiobutton_blue_frame"
+            android:text="RadioButton" />
+
+        <RadioButton
+            android:id="@+id/radioBtnAnswer2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:foreground="@drawable/radiobutton_blue_frame"
+            android:text="RadioButton" />
+
+        <RadioButton
+            android:id="@+id/radioBtnAnswer3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:foreground="@drawable/radiobutton_blue_frame"
+            android:text="RadioButton" />
+
+        <RadioButton
+            android:id="@+id/radioBtnAnswerCorrect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:foreground="@drawable/radiobutton_blue_frame"
+            android:text="RadioButton" />
+    </RadioGroup>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
