@@ -33,10 +33,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ChoosePracticeType"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".TimeSettingForExam"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
