@@ -50,6 +50,23 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
         btnPrevious.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Button press bounce animation
+                v.animate()
+                        .scaleX(0.90f) // shrink the button in its width
+                        .scaleY(0.90f) // shrink the button in its height
+                        .setDuration(80) // duration of the animation (80 milliseconds)
+                        .withEndAction(new Runnable() { // when the 80 milliseconds animation ends this code runs
+                            @Override
+                            public void run() { // code runs to return the button to its original size
+                                v.animate()
+                                        .scaleX(1f)
+                                        .scaleY(1f)
+                                        .setDuration(80)
+                                        .start();
+                            }
+                        })
+                        .start();
+
                 if (numberOfQuestions==0 ){
                     Toast.makeText(Practice.this, "אי אפשר לחזור, כי לא פתרת שאלה קודמת", Toast.LENGTH_SHORT).show();
                 }
@@ -63,6 +80,23 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
         btnNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Button press bounce animation
+                v.animate()
+                        .scaleX(0.90f) // shrink the button in its width
+                        .scaleY(0.90f) // shrink the button in its height
+                        .setDuration(80) // duration of the animation (80 milliseconds)
+                        .withEndAction(new Runnable() { // when the 80 milliseconds animation ends this code runs
+                            @Override
+                            public void run() { // code runs to return the button to its original size
+                                v.animate()
+                                        .scaleX(1f)
+                                        .scaleY(1f)
+                                        .setDuration(80)
+                                        .start();
+                            }
+                        })
+                        .start();
+
                 if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
                     numberOfQuestions++;
                     loadPreviousQuestion();
@@ -95,17 +129,17 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                     currentQuestion.selectedAnswer = selectedRadioButton.getText().toString(); // שומרים את התשובה הנכונה
                     // אם צדק - ירוק, אם טעה - אדום
                     if (selectedRadioButton.getText().toString().equals(currentCorrectAnswer)) {
-                        selectedRadioButton.setTextColor(Color.GREEN);
+                        selectedRadioButton.setTextColor(Color.parseColor("#007E33"));
 
                     } else {
                         selectedRadioButton.setTextColor(Color.RED);
                     }
 
                     // צובע את התשובה הנכונה בירוק (למקרה שטעה)
-                    if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer1.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer2.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer3.setTextColor(Color.GREEN);
-                    if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer4.setTextColor(Color.GREEN);
+                    if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer1.setTextColor(Color.parseColor("#00C853"));
+                    if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer2.setTextColor(Color.parseColor("#00C853"));
+                    if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer3.setTextColor(Color.parseColor("#00C853"));
+                    if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer)) radioBtnAnswer4.setTextColor(Color.parseColor("#00C853"));
 
                 }
             }
@@ -151,10 +185,10 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                 picture.setVisibility(View.GONE);
             }
         }
-        radioBtnAnswer1.setTextColor(Color.WHITE); // שמים צבע לבן לתשובות
-        radioBtnAnswer2.setTextColor(Color.WHITE);
-        radioBtnAnswer3.setTextColor(Color.WHITE);
-        radioBtnAnswer4.setTextColor(Color.WHITE);
+        radioBtnAnswer1.setTextColor(Color.BLACK); // שמים צבע לבן לתשובות
+        radioBtnAnswer2.setTextColor(Color.BLACK);
+        radioBtnAnswer3.setTextColor(Color.BLACK);
+        radioBtnAnswer4.setTextColor(Color.BLACK);
     }
 
 
@@ -171,10 +205,10 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
         radioGroup.clearCheck(); // מנקים את הבחירה הקודמת
 
-        radioBtnAnswer1.setTextColor(Color.WHITE); // איפוס הצבעים של הכפתורים
-        radioBtnAnswer2.setTextColor(Color.WHITE);
-        radioBtnAnswer3.setTextColor(Color.WHITE);
-        radioBtnAnswer4.setTextColor(Color.WHITE);
+        radioBtnAnswer1.setTextColor(Color.BLACK); // איפוס הצבעים של הכפתורים
+        radioBtnAnswer2.setTextColor(Color.BLACK);
+        radioBtnAnswer3.setTextColor(Color.BLACK);
+        radioBtnAnswer4.setTextColor(Color.BLACK);
 
 
         if (currentQuestion.imageUri != null && // הצגת התמונה אם קיימת
@@ -195,16 +229,16 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
             // צביעת התשובה הנכונה בירוק
             if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer))
-                radioBtnAnswer1.setTextColor(Color.GREEN);
+                radioBtnAnswer1.setTextColor(Color.parseColor("#00C853"));
 
             if (radioBtnAnswer2.getText().toString().equals(currentCorrectAnswer))
-                radioBtnAnswer2.setTextColor(Color.GREEN);
+                radioBtnAnswer2.setTextColor(Color.parseColor("#00C853"));
 
             if (radioBtnAnswer3.getText().toString().equals(currentCorrectAnswer))
-                radioBtnAnswer3.setTextColor(Color.GREEN);
+                radioBtnAnswer3.setTextColor(Color.parseColor("#00C853"));
 
             if (radioBtnAnswer4.getText().toString().equals(currentCorrectAnswer))
-                radioBtnAnswer4.setTextColor(Color.GREEN);
+                radioBtnAnswer4.setTextColor(Color.parseColor("#00C853"));
 
             // שחזור התשובה שהמשתמש בחר בעבר
             if (radioBtnAnswer1.getText().toString().equals(currentQuestion.selectedAnswer))
