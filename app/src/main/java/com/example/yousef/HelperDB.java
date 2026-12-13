@@ -100,7 +100,7 @@ public class HelperDB extends SQLiteOpenHelper {
         query = query + " ORDER BY RANDOM() LIMIT 1";
 
         // מריצים את השאילתה עם המערך args (מחליף את ה-? הראשון ב-categoryName)
-        Cursor cursor = db.rawQuery(query, args.toArray(new String[0])); // פקודה ואחר כך קרטריון
+        Cursor cursor = db.rawQuery(query, args.toArray(new String[0])); //פקודה ואחר כך קרטריון,   "? = " 2nd parameter replaces the COL_CATEGORY
 
         if (cursor.moveToFirst()) { // הולכים לשורה הראשונה
             q = new Question(

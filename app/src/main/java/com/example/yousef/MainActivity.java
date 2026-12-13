@@ -7,6 +7,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.VideoView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -14,14 +15,18 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
     private Button btnPractice, btnStats,  btnSimulation, btnSettings;
+    private TextView tvWelcome;
     private  Intent intent;
     private VideoView videoView;
+    private PrefsManager manager;
+
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         initComponents();
+        tvWelcome.setText("Hi "+manager.getName()+", what are we doing today?");
         setListeners();
         startVideo();
     }
@@ -40,8 +45,6 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 openPracticeDialog();
 
-               /* intent =new Intent(MainActivity.this, Practice.class);
-                startActivity(intent);*/
             }
         });
         btnSettings.setOnClickListener(new View.OnClickListener() {
@@ -70,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this); // dialog builder
 
-        builder.setTitle("נא בחר סוג תרגול");
         builder.setView(dialogView);
 
         AlertDialog dialog = builder.create(); // acutal dialog on the screen
@@ -145,13 +147,15 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-// מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
-    private void initComponents() { // חיבור רכיבים ל-XML
+    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
+    private void initComponents() {
+        manager = new PrefsManager(this);
         btnSettings=findViewById(R.id.btnSettings);
         btnPractice =findViewById(R.id.btnTrain);
         btnStats=findViewById(R.id.btnStats);
         btnSimulation=findViewById(R.id.btnSimulation);
         videoView=findViewById(R.id.videoView);
+        tvWelcome=findViewById(R.id.tvWelcome);
 
     }
 }

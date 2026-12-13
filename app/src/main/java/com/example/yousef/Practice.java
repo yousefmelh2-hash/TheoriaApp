@@ -21,7 +21,7 @@ import java.util.Collections;
 
 public class Practice extends AppCompatActivity {
     private  int totalQuestions=0;
-private int numberOfQuestions =0;
+private int questionIndex =0;
 
     private TextView tvQuestion;
 private String currentCorrectAnswer;
@@ -56,7 +56,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                         .scaleY(0.90f) // shrink the button in its height
                         .setDuration(80) // duration of the animation (80 milliseconds)
                         .withEndAction(new Runnable() { // when the 80 milliseconds animation ends this code runs
-                            @Override
+                            @Override                   // also runnable is the container of code we want to execute when first animation ends
                             public void run() { // code runs to return the button to its original size
                                 v.animate()
                                         .scaleX(1f)
@@ -67,11 +67,11 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                         })
                         .start();
 
-                if (numberOfQuestions==0 ){
+                if (questionIndex ==0 ){
                     Toast.makeText(Practice.this, "אי אפשר לחזור, כי לא פתרת שאלה קודמת", Toast.LENGTH_SHORT).show();
                 }
                 else {
-                    numberOfQuestions--; // ה- INDEX של השאלה יורד
+                    questionIndex--; // ה- INDEX של השאלה יורד
                     loadPreviousQuestion(); // מפעילים את השאלה הקודמת
 
                 }
@@ -86,7 +86,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                         .scaleY(0.90f) // shrink the button in its height
                         .setDuration(80) // duration of the animation (80 milliseconds)
                         .withEndAction(new Runnable() { // when the 80 milliseconds animation ends this code runs
-                            @Override
+                            @Override                   // also runnable is the container of code we want to execute when first animation ends
                             public void run() { // code runs to return the button to its original size
                                 v.animate()
                                         .scaleX(1f)
@@ -97,8 +97,8 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
                         })
                         .start();
 
-                if (numberOfQuestions<totalQuestions){ // אם טוענים שאלה קודמת
-                    numberOfQuestions++;
+                if (questionIndex <totalQuestions){ // אם טוענים שאלה קודמת
+                    questionIndex++;
                     loadPreviousQuestion();
 
                 }
@@ -108,8 +108,8 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
                         questions.add(currentQuestion); // מוסיפים אם השאלה למערך
 
-                        numberOfQuestions++; // אינדקס של השאלה
-                        totalQuestions = numberOfQuestions;  // מספר השאלות הכולל
+                        questionIndex++; // אינדקס של השאלה
+                        totalQuestions = questionIndex;  // מספר השאלות הכולל
                     }
 
                 }
@@ -194,7 +194,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
 // מטרה של פעולה זו היא להציג את השאלה הקודמת שהמשתמש דילג עליה או פתר אותה, היא מאתחלת את הטקסט הראשי וגם כן את התמונה של השאלה ואת האפשרויות של השאלה.
     private void loadPreviousQuestion(){
-           currentQuestion = questions.get(numberOfQuestions); // 1. Get the question from the ArrayList
+           currentQuestion = questions.get(questionIndex); // 1. Get the question from the ArrayList
            tvQuestion.setText(currentQuestion.questionText);   // 2. Display the question text
         currentCorrectAnswer = currentQuestion.correctAnswer;  // 3. Update the correct answer
 

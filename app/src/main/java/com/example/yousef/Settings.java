@@ -29,7 +29,7 @@ TextView tvName;
 // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
 
     private void setListeners() {
-        tvName.setText("hi "+manager.getName());
+        tvName.setText("Hi "+manager.getName());
 
         btnSaveName.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -41,7 +41,7 @@ TextView tvName;
         });
     }
 
-    // מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA
+    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
     private void initComponents() {
         manager = new PrefsManager(this);
         btnSaveName=findViewById(R.id.btnSaveName);
