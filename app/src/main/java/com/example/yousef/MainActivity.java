@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.VideoView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -37,8 +38,10 @@ public class MainActivity extends AppCompatActivity {
         btnPractice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                intent =new Intent(MainActivity.this, SetPracticeType.class);
-                startActivity(intent);
+                openPracticeDialog();
+
+               /* intent =new Intent(MainActivity.this, Practice.class);
+                startActivity(intent);*/
             }
         });
         btnSettings.setOnClickListener(new View.OnClickListener() {
@@ -55,7 +58,66 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
     }
+
+    private void openPracticeDialog() {// המטרה של המתודה זה ליצור ולהציג את ה-AlertDialog
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_set_practicetype, null);
+        Button  btnTamrurim=dialogView.findViewById(R.id.btnTamrurim);
+        Button  btnHukeiHatnuah=dialogView.findViewById(R.id.btnHukeiHatnuah);
+        Button  btnBetehutBadrachim=dialogView.findViewById(R.id.btnBetehutBadrachim);
+        Button  btnHakaratHarechev=dialogView.findViewById(R.id.btnHakaratHarechev);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this); // dialog builder
+
+        builder.setTitle("נא בחר סוג תרגול");
+        builder.setView(dialogView);
+
+        AlertDialog dialog = builder.create(); // acutal dialog on the screen
+
+
+
+        btnTamrurim.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+             String  practiceType="תמרורים";
+                Intent intent=new Intent(getApplicationContext(), Practice.class);
+                intent.putExtra("practiceType",practiceType);
+                startActivity(intent);
+
+            }
+        });
+        btnBetehutBadrachim.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent=new Intent(getApplicationContext(), Practice.class);
+                String    practiceType="בטיחות";
+                intent.putExtra("practiceType",practiceType);
+                startActivity(intent);
+            }
+        });
+        btnHakaratHarechev.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent=new Intent(getApplicationContext(), Practice.class);
+                String practiceType="הכרת הרכב";
+                intent.putExtra("practiceType",practiceType);
+                startActivity(intent);
+            }
+        });
+        btnHukeiHatnuah.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent=new Intent(getApplicationContext(), Practice.class);
+                String practiceType="חוקי התנועה";
+                intent.putExtra("practiceType",practiceType);
+                startActivity(intent);
+            }
+        });
+        dialog.show();
+
+    }
+
     @Override // המטרה של המתודה זה ליצור ולהציג את התפריט העליון
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.app_menuhelp, menu); // Inflate the menu
@@ -90,5 +152,6 @@ public class MainActivity extends AppCompatActivity {
         btnStats=findViewById(R.id.btnStats);
         btnSimulation=findViewById(R.id.btnSimulation);
         videoView=findViewById(R.id.videoView);
+
     }
 }
