@@ -31,8 +31,8 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
     private RadioGroup radioGroup;
     private ArrayList<Question> questions=new ArrayList<>(); // משתמשים במבנה נתונים הזה כדי לשמור את השאלות כדי להראות אותם אחר כך
 
-    HelperDB dbHelper;
-    Question currentQuestion;
+    private  HelperDB dbHelper;
+    private Question currentQuestion;
     String practiceType;
     @Override //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     protected void onCreate(Bundle savedInstanceState) {
@@ -273,7 +273,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
     }
 
-    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולקבל נתונים מהמסך הקודם
+    //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולקבל נתונים מהמסך הקודם ולהכין את המסד נתונים
     private void initComponents() {
         btnPrevious=findViewById(R.id.btnPrevious);
         btnNext=findViewById(R.id.btnNext);
