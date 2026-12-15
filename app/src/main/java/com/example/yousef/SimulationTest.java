@@ -202,6 +202,7 @@ public class SimulationTest extends AppCompatActivity {
                 tvQuestion.setTranslationY(420); // lowering the text when there is no picture
 
             }
+
         }
 
     }
@@ -235,6 +236,19 @@ public class SimulationTest extends AppCompatActivity {
             tvQuestion.setTranslationY(420); // lowering the text when there is no picture
 
         }
+
+        // שחזור התשובה שהמשתמש בחר בעבר
+        if (radioBtnAnswer1.getText().toString().equals(currentQuestion.selectedAnswer))
+            radioBtnAnswer1.setChecked(true);
+
+        else if (radioBtnAnswer2.getText().toString().equals(currentQuestion.selectedAnswer))
+            radioBtnAnswer2.setChecked(true);
+
+        else if (radioBtnAnswer3.getText().toString().equals(currentQuestion.selectedAnswer))
+            radioBtnAnswer3.setChecked(true);
+
+        else if (radioBtnAnswer4.getText().toString().equals(currentQuestion.selectedAnswer))
+            radioBtnAnswer4.setChecked(true);
     }
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולקבל נתונים מהמסך הקודם ולהכין את המסד נתונים
