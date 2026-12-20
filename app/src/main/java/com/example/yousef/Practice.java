@@ -3,6 +3,8 @@ package com.example.yousef;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -33,7 +35,8 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
     private  HelperDB dbHelper;
     private Question currentQuestion;
-    String practiceType;
+    private String practiceType;
+    private Handler handler = new Handler(Looper.getMainLooper());
     @Override //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -148,47 +151,51 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
     }
 
     private void loadPracticeQuestion() { //מריץ שאלה של תמרורים, משנה את הטקסט הראשי ומוסיף תמונה ואפשרויות לתשובה
+        new Thread(() -> {
+            currentQuestion = dbHelper.getQuestionByName(practiceType, questions); // שולפים את השאלה מהמסד נתונים
 
-        currentQuestion = dbHelper.getQuestionByName(practiceType, questions); // שולפים את השאלה מהמסד נתונים
-
-        if (currentQuestion != null) {
-            tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
-
-            currentCorrectAnswer = currentQuestion.correctAnswer; // שאלה נוכחית
-
-            // הכנסת 4 התשובות לרשימה וערבוב שלהן
             ArrayList<String> answers = new ArrayList<>(); // מכינים מערך כדי להכין את התערובת של השאלה
-            answers.add(currentQuestion.answer1);
-            answers.add(currentQuestion.answer2);
-            answers.add(currentQuestion.answer3);
-            answers.add(currentQuestion.correctAnswer);
-            Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
-            currentQuestion.shuffledAnswers = new ArrayList<>(answers); // שומרים את הסדר השאלות כדי להציג אותם שוב אחר כך
-
-            radioBtnAnswer1.setText(answers.get(0));
-            radioBtnAnswer2.setText(answers.get(1));
-            radioBtnAnswer3.setText(answers.get(2));
-            radioBtnAnswer4.setText(answers.get(3));
-
-            // ניקוי הבחירה מהשאלה הקודמת
-            radioGroup.clearCheck();
-            if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
-                picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
-
-                // Use Glide to download and display the image from the URL
-                Glide.with(this)
-                        .load(currentQuestion.imageUri)
-                        .into(picture);
-
-            } else {
-                // Hide the ImageView if there is no image for this question
-                picture.setVisibility(View.GONE);
+            if (currentQuestion != null) {
+                answers.add(currentQuestion.answer1);
+                answers.add(currentQuestion.answer2);
+                answers.add(currentQuestion.answer3);
+                answers.add(currentQuestion.correctAnswer);
+                Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
+                currentQuestion.shuffledAnswers = new ArrayList<>(answers); // שומרים את הסדר השאלות כדי להציג אותם שוב אחר כך
             }
-        }
-        radioBtnAnswer1.setTextColor(Color.BLACK); // שמים צבע לבן לתשובות
-        radioBtnAnswer2.setTextColor(Color.BLACK);
-        radioBtnAnswer3.setTextColor(Color.BLACK);
-        radioBtnAnswer4.setTextColor(Color.BLACK);
+
+            handler.post(() -> {
+                if (currentQuestion != null) {
+                    tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
+
+                    currentCorrectAnswer = currentQuestion.correctAnswer; // שאלה נוכחית
+
+                    radioBtnAnswer1.setText(answers.get(0));
+                    radioBtnAnswer2.setText(answers.get(1));
+                    radioBtnAnswer3.setText(answers.get(2));
+                    radioBtnAnswer4.setText(answers.get(3));
+
+                    // ניקוי הבחירה מהשאלה הקודמת
+                    radioGroup.clearCheck();
+                    if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
+                        picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
+
+                        // Use Glide to download and display the image from the URL
+                        Glide.with(this)
+                                .load(currentQuestion.imageUri)
+                                .into(picture);
+
+                    } else {
+                        // Hide the ImageView if there is no image for this question
+                        picture.setVisibility(View.GONE);
+                    }
+                }
+                radioBtnAnswer1.setTextColor(Color.BLACK); // שמים צבע לבן לתשובות
+                radioBtnAnswer2.setTextColor(Color.BLACK);
+                radioBtnAnswer3.setTextColor(Color.BLACK);
+                radioBtnAnswer4.setTextColor(Color.BLACK);
+            });
+        }).start();
     }
 
 
@@ -272,6 +279,10 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
 
     }
+
+
+
+
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולקבל נתונים מהמסך הקודם ולהכין את המסד נתונים
     private void initComponents() {
