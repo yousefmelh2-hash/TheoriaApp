@@ -3,6 +3,8 @@ package com.example.yousef;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -19,8 +21,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class SimulationTest extends AppCompatActivity {
-    private  int totalQuestions=0;
-    private int questionIndex =0;
+
+    private int questionIndex , totalQuestions=0;
     private TextView tvQuestion, tvTime;
     private Button btnNext, btnEnd, btnPrevious;
 
@@ -34,6 +36,8 @@ public class SimulationTest extends AppCompatActivity {
 
     private int time;
     private CountDownTimer countDownTimer;
+    private Handler handler = new Handler(Looper.getMainLooper());
+
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -160,51 +164,51 @@ public class SimulationTest extends AppCompatActivity {
 
     //מטרה של פעולה זו היא לשלוף שאלה רנדומלית כדי להציג אותה במבחן
     private void loadRandomQuestion() {
-        String[] practiceTypes = {"תמרורים", "בטיחות", "הכרת הרכב", "חוקי התנועה"};
-        int number = (int)(Math.random() * 4); // בוחרים מספר רנדומלי בין 0-3
-        String practiceType = practiceTypes[number];
+        new Thread(() -> {
+            String[] practiceTypes = {"תמרורים", "בטיחות", "הכרת הרכב", "חוקי התנועה"};
+            int number = (int)(Math.random() * 4); // בוחרים מספר רנדומלי בין 0-3
+            String practiceType = practiceTypes[number];
 
-        currentQuestion = dbHelper.getQuestionByName(practiceType, questions); // שולפים את השאלה מהמסד נתונים
+            currentQuestion = dbHelper.getQuestionByName(practiceType, questions); // שולפים את השאלה מהמסד נתונים
 
-        if (currentQuestion != null) {
-            tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
-
-
-            // הכנסת 4 התשובות לרשימה וערבוב שלהן
             ArrayList<String> answers = new ArrayList<>(); // מכינים מערך כדי להכין את התערובת של השאלה
-            answers.add(currentQuestion.answer1);
-            answers.add(currentQuestion.answer2);
-            answers.add(currentQuestion.answer3);
-            answers.add(currentQuestion.correctAnswer);
-            Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
-            currentQuestion.shuffledAnswers = new ArrayList<>(answers); // שומרים את הסדר השאלות כדי להציג אותם שוב אחר כך
-
-            radioBtnAnswer1.setText(answers.get(0));
-            radioBtnAnswer2.setText(answers.get(1));
-            radioBtnAnswer3.setText(answers.get(2));
-            radioBtnAnswer4.setText(answers.get(3));
-
-            // ניקוי הבחירה מהשאלה הקודמת
-            radioGroup.clearCheck();
-            if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
-                picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
-                tvQuestion.setTranslationY(0); // returning the text to its normal place after showing the image
-
-
-                // Use Glide to download and display the image from the URL
-                Glide.with(this)
-                        .load(currentQuestion.imageUri)
-                        .into(picture);
-
-            } else {
-                // Hide the ImageView if there is no image for this question
-                picture.setVisibility(View.GONE);
-                tvQuestion.setTranslationY(420); // lowering the text when there is no picture
-
+            if (currentQuestion != null) {
+                answers.add(currentQuestion.answer1);
+                answers.add(currentQuestion.answer2);
+                answers.add(currentQuestion.answer3);
+                answers.add(currentQuestion.correctAnswer);
+                Collections.shuffle(answers); // מערבבים את התשובות בתוך מערך
+                currentQuestion.shuffledAnswers = new ArrayList<>(answers); // שומרים את הסדר השאלות כדי להציג אותם שוב אחר כך
             }
 
-        }
+            handler.post(() -> {
+                if (currentQuestion != null) {
+                    tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
 
+                    radioBtnAnswer1.setText(answers.get(0));
+                    radioBtnAnswer2.setText(answers.get(1));
+                    radioBtnAnswer3.setText(answers.get(2));
+                    radioBtnAnswer4.setText(answers.get(3));
+
+                    // ניקוי הבחירה מהשאלה הקודמת
+                    radioGroup.clearCheck();
+                    if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
+                        picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
+                        tvQuestion.setTranslationY(0); // returning the text to its normal place after showing the image
+
+                        // Use Glide to download and display the image from the URL
+                        Glide.with(this)
+                                .load(currentQuestion.imageUri)
+                                .into(picture);
+
+                    } else {
+                        // Hide the ImageView if there is no image for this question
+                        picture.setVisibility(View.GONE);
+                        tvQuestion.setTranslationY(420); // lowering the text when there is no picture
+                    }
+                }
+            });
+        }).start();
     }
 
     // מטרה של פעולה זו היא להציג את השאלה הקודמת שהמשתמש דילג עליה או פתר אותה, היא מאתחלת את הטקסט הראשי וגם כן את התמונה של השאלה ואת האפשרויות של השאלה.
@@ -267,5 +271,6 @@ public class SimulationTest extends AppCompatActivity {
         radioBtnAnswer3 = (RadioButton) radioGroup.getChildAt(2);
         radioBtnAnswer4 = (RadioButton) radioGroup.getChildAt(3);
         time = getIntent().getIntExtra("time", 0);
+
     }
 }
