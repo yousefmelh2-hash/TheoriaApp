@@ -7,6 +7,69 @@
     android:layout_height="match_parent"
     tools:context=".Settings">
 
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSetTimeForNotifi"
+        android:layout_width="237dp"
+        android:layout_height="55dp"
+        android:background="@drawable/btn_customdark"
+        android:text="קבע שעת התראה (פעם ביומיים)"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.705" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnTurnOffNotifi"
+        android:layout_width="237dp"
+        android:layout_height="55dp"
+        android:background="@drawable/btn_customdark"
+        android:text="כבה התראות"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.582" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSaveName"
+        android:layout_width="237dp"
+        android:layout_height="55dp"
+        android:background="@drawable/btn_customdark"
+        android:text="שמור שם"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.505"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.452" />
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="237dp"
+        android:layout_height="46dp"
+        android:background="@drawable/edittext_name_background"
+        android:ems="10"
+        android:hint="שם"
+        android:inputType="textPersonName"
+        android:maxLength="25"
+        android:padding="10dp"
+        android:singleLine="true"
+        android:text=""
+        android:textColor="@color/white"
+        android:textColorHint="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.353" />
+
     <TextView
         android:id="@+id/tvWelcome"
         android:layout_width="376dp"
@@ -22,40 +85,5 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.24" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnSaveName"
-        android:layout_width="245dp"
-        android:layout_height="64dp"
-        android:background="@drawable/btn_customdark"
-        android:text="שמור שם"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.527" />
-
-    <EditText
-        android:id="@+id/etName"
-        android:layout_width="237dp"
-        android:layout_height="46dp"
-        android:background="@drawable/edittext_name_background"
-        android:ems="10"
-        android:hint="Name"
-        android:inputType="textPersonName"
-        android:maxLength="25"
-        android:padding="10dp"
-        android:singleLine="true"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.477"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.402" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,6 @@
 package com.example.yousef;
 
+import android.app.AlarmManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,8 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class Settings extends AppCompatActivity {
 private EditText etName;
 private PrefsManager manager;
-Button btnSaveName;
-TextView tvName;
+private Button btnSaveName, btnSetTimeForNotifi, btnTurnOffNotifi;
+private TextView tvName;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,5 +48,7 @@ TextView tvName;
         btnSaveName=findViewById(R.id.btnSaveName);
         etName=findViewById(R.id.etName);
         tvName=findViewById(R.id.tvWelcome);
+        btnTurnOffNotifi=findViewById(R.id.btnTurnOffNotifi);
+        btnSetTimeForNotifi=findViewById(R.id.btnSetTimeForNotifi);
     }
 }

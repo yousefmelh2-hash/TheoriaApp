@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
 
     <!-- מאפשר לאפליקציה להתחבר לאינטרנט -->
     <application
+        android:name=".NotificationChannels"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -14,6 +17,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TheoriaApp.NoActionBar"> <!-- Base theme: defines the app's common design. -->
+        <receiver android:name=".ReceiverAfterTime"
+            android:exported="false"/>
+
         <activity
             android:name=".NameInput"
             android:exported="true">
@@ -27,7 +33,7 @@
             android:name=".MainActivity"
             android:exported="false"
             android:theme="@style/Theme.TheoriaApp"
-            android:windowSoftInputMode="adjustResize" /> <!-- Regular theme: used for MainActivity. -->
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ContactMeActivity"
             android:exported="false"
@@ -46,10 +52,6 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Practice"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".SetPracticeType"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
