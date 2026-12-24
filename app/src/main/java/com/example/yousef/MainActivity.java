@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private VideoView videoView;
     private PrefsManager manager;
     private static final int REMINDER_ID = 1001; // Fixed ID so there is only one repeating alarm
-    private static final long REPEAT_INTERVAL_MS = 2L * AlarmManager.INTERVAL_DAY; // 48 hours
+   /* private static final long REPEAT_INTERVAL_MS = 2L * AlarmManager.INTERVAL_DAY; // 48 hours*/
 
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
@@ -39,14 +39,24 @@ public class MainActivity extends AppCompatActivity {
         startVideo();
         setPermissions();
     }
-
+// מטרה של פעולה זו היא להסדיר את ההרשאות כדי לגרום והתראות לעבוד
     private void setPermissions() {
         if (Build.VERSION.SDK_INT >= 33 &&
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{
                     Manifest.permission.POST_NOTIFICATIONS}, 100); // מספר המזהה את בקשת ההרשאה
         }
-
+        else {
+            schedule48HourAlarm();
+        }
+    }
+    //בודק מה קורה אחרי שלחצנו על Allow ו Deny
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) { // מערכים להרשאות ומערכים של קודי הצלחה או כשילה
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 100) {
+            schedule48HourAlarm();
+        }
     }
 
 
@@ -169,44 +179,26 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-
+// schedules the first alarm then it calls ReceiverAfterTime to start the loop
     private void schedule48HourAlarm() {
         AlarmManager manager = getSystemService(AlarmManager.class);
         if (manager == null) {
             return;
         }
 
-        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
-            Intent settings = new Intent(
-                    android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
-                    Uri.parse("package:" + getPackageName()));
-            startActivity(settings);
-            Toast.makeText(this, "Allow alarms, then try again",
-                    Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        long firstTrigger = System.currentTimeMillis() +  REPEAT_INTERVAL_MS; // 48 hours from now
+        long firstTrigger = System.currentTimeMillis() + (2L * AlarmManager.INTERVAL_DAY); // 48 hours from now
 
         Intent intent = new Intent(this, ReceiverAfterTime.class);
         PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
-        Toast.makeText(this, "Reminder set for every 48 hours", Toast.LENGTH_SHORT).show();
-    }
+        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
+            manager.set(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
+        } else {
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
+        }
 
-    private PendingIntent buildReminderPendingIntent(int id, long repeatIntervalMs) {
-        Intent intent = new Intent(this, ReceiverAfterTime.class);
-        intent.putExtra("reminderId", id);
-        intent.putExtra("repeatIntervalMs", repeatIntervalMs);
-        return PendingIntent.getBroadcast(
-                this,
-                id,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-        );
     }
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
