@@ -17,8 +17,8 @@ public class ReceiverAfterTime extends BroadcastReceiver {
         // 1. Build the notification
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "reminders")
                 .setSmallIcon(android.R.drawable.ic_dialog_info) // required icon
-                .setContentTitle("Reminder")
-                .setContentText("48 hours have passed!")
+                .setContentTitle("היי")
+                .setContentText("תרגול עוזר לך להצליח ככל האפשר במבחן העינוי! נא תתרגל שאלות")
                 .setAutoCancel(true); // closes when tapped
 
         // 2. Show the notification
@@ -41,9 +41,9 @@ public class ReceiverAfterTime extends BroadcastReceiver {
 
         long nextTime = System.currentTimeMillis() + (2L * AlarmManager.INTERVAL_DAY); // 48 hours from now
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && am.canScheduleExactAlarms()) {
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime, pending);
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime, pending); // מפעילים כאשר יש אישור להתראות זמן מדויקות
         } else {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime, pending);
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime, pending); // מפעילים כאשר אין אישור להתראות זמן מדויקות
+            }
         }
-    }
     }

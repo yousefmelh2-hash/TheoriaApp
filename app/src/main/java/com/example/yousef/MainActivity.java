@@ -193,6 +193,13 @@ public class MainActivity extends AppCompatActivity {
         // Both permissions are available
         schedule48HourAlarm();
     }
+    // מטרה של פעולה זו היא להמשיך את הפעולה של setPermissions כאשר חוזרים מן ההגדרות כדי להפעיל את הפעולה schedule48HoursAlarm
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        setPermissions();
+    }
     //בודק מה קורה אחרי שלחצנו על Allow ו Deny
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) { // מערכים להרשאות ומערכים של קודי הצלחה או כשילה
@@ -202,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-// schedules the first alarm then it calls ReceiverAfterTime to start the loop
+// מטרה של הפעולה הזו היא לאתחל את ההתראה הראשונה לאחר 48 שעות וכדי להפעיל את הלואלה ב ReceiverAfterTime
     private void schedule48HourAlarm() {
         AlarmManager manager = getSystemService(AlarmManager.class);
         if (manager == null) {
@@ -223,23 +230,25 @@ public class MainActivity extends AppCompatActivity {
         }
 
     }
+    // מטרה של הפעולה הזו היא לאתחל את ההתראה הראשונה לאחר 24 שעות וכדי להפעיל את הלואלה ב ReceiverAfterTime
+
     private void schedule24HourAlarm() {
         AlarmManager manager = getSystemService(AlarmManager.class);
         if (manager == null) {
             return;
         }
 
-        long firstTrigger = System.currentTimeMillis() + (2L * AlarmManager.INTERVAL_DAY); // 48 hours from now
+        long firstTrigger = System.currentTimeMillis() + (1L * AlarmManager.INTERVAL_DAY); // 24 hours from now
 
         Intent intent = new Intent(this, ReceiverAfterTime.class);
         PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE // לא ניתן לשנות את ה-PendingIntent
         );
 
-        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
+        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) { // מפעילים כאשר אין הרשאה להתראה מדויקת בזמן
             manager.set(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
         } else {
-            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending); // מתזמנים את זה בזמן מדויק ואפילו אם הטלפון במצב כבוי
         }
 
     }
