@@ -11,22 +11,21 @@ import android.os.Build;
 import androidx.core.app.NotificationCompat;
 
 public class ReceiverAfterTime extends BroadcastReceiver {
-
+    private static int notificationId = 1001;
     @Override
     public void onReceive(Context context, Intent intent) {
         // 1. Build the notification
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "reminders")
                 .setSmallIcon(android.R.drawable.ic_dialog_info) // required icon
                 .setContentTitle("היי")
-                .setContentText("תרגול עוזר לך להצליח ככל האפשר במבחן העינוי! נא תתרגל שאלות")
+                .setContentText("תרגול עוזר לך להצליח ככל האפשר במבחן העיוני! נא תתרגל שאלות")
                 .setAutoCancel(true); // closes when tapped
 
         // 2. Show the notification
         NotificationManager nm = context.getSystemService(NotificationManager.class);
         if (nm != null) {
-            nm.notify(1001, builder.build());
+            nm.notify(notificationId++, builder.build());
         }
-        nm.notify(1001, builder.build());
 
         // 3. Schedule the next alarm 48 hours from now
         AlarmManager am = context.getSystemService(AlarmManager.class);

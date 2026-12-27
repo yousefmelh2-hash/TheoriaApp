@@ -14,11 +14,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.chip.Chip;
+
 public class Settings extends AppCompatActivity {
 private EditText etName;
 private PrefsManager manager;
 private Button btnSaveName, btnSetTimeForNotifi, btnTurnOffNotifi;
 private TextView tvName;
+private Chip chip1day, chip2day;
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +43,7 @@ private TextView tvName;
                 Toast.makeText(getApplicationContext(), "Name changed to "+name, Toast.LENGTH_SHORT).show();
             }
         });
+
     }
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
@@ -50,5 +54,7 @@ private TextView tvName;
         tvName=findViewById(R.id.tvWelcome);
         btnTurnOffNotifi=findViewById(R.id.btnTurnOffNotifi);
         btnSetTimeForNotifi=findViewById(R.id.btnSetTimeForNotifi);
+        chip1day=findViewById(R.id.chip1day);
+        chip2day=findViewById(R.id.chip2day);
     }
 }
