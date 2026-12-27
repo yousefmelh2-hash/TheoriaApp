@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private VideoView videoView;
     private PrefsManager manager;
     private static final int REMINDER_ID = 1001; // Fixed ID so there is only one repeating alarm
-   /* private static final long REPEAT_INTERVAL_MS = 2L * AlarmManager.INTERVAL_DAY; // 48 hours*/
+    private static final long REPEAT_INTERVAL_MS = 2L * AlarmManager.INTERVAL_DAY; // 48 hours
 
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
@@ -39,27 +39,6 @@ public class MainActivity extends AppCompatActivity {
         startVideo();
         setPermissions();
     }
-// מטרה של פעולה זו היא להסדיר את ההרשאות כדי לגרום והתראות לעבוד
-    private void setPermissions() {
-        if (Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{
-                    Manifest.permission.POST_NOTIFICATIONS}, 100); // מספר המזהה את בקשת ההרשאה
-        }
-        else {
-            schedule48HourAlarm();
-        }
-    }
-    //בודק מה קורה אחרי שלחצנו על Allow ו Deny
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) { // מערכים להרשאות ומערכים של קודי הצלחה או כשילה
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == 100) {
-            schedule48HourAlarm();
-        }
-    }
-
-
 
     // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
@@ -178,6 +157,50 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // מטרה של פעולה זו היא להסדיר את ההרשאות כדי לגרום והתראות לעבוד
+    private void setPermissions() {
+        // 1. Request notification permission
+        if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+
+            requestPermissions(new String[]{
+                    Manifest.permission.POST_NOTIFICATIONS
+            }, 100);
+
+            return;
+        }
+
+        // 2. Request Exact Alarm permission
+        if (Build.VERSION.SDK_INT >= 31) {
+
+            AlarmManager manager = getSystemService(AlarmManager.class);
+
+            if (manager != null && // בודקים אם אין אישור להתראות מדויקות
+                    !manager.canScheduleExactAlarms()) {
+
+                Intent intent = new Intent(
+                        android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM // פותחים את ההגדרות כדי לאפשר התראות מדויקות
+                );
+
+                intent.setData(Uri.parse("package:" + getPackageName())); // מכינים את הכתובת לאפליקציה שלנו
+
+                startActivity(intent);
+                return;
+            }
+        }
+
+        // Both permissions are available
+        schedule48HourAlarm();
+    }
+    //בודק מה קורה אחרי שלחצנו על Allow ו Deny
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) { // מערכים להרשאות ומערכים של קודי הצלחה או כשילה
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 100) {  // בודק האם חזרה תשובה מבקשת ההרשאה שהרגע ענינו עליה
+            setPermissions();
+        }
+    }
 
 // schedules the first alarm then it calls ReceiverAfterTime to start the loop
     private void schedule48HourAlarm() {
@@ -190,7 +213,27 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = new Intent(this, ReceiverAfterTime.class);
         PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE // לא ניתן לשנות את ה-PendingIntent
+        );
+
+        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
+            manager.set(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
+        } else {
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
+        }
+
+    }
+    private void schedule24HourAlarm() {
+        AlarmManager manager = getSystemService(AlarmManager.class);
+        if (manager == null) {
+            return;
+        }
+
+        long firstTrigger = System.currentTimeMillis() + (2L * AlarmManager.INTERVAL_DAY); // 48 hours from now
+
+        Intent intent = new Intent(this, ReceiverAfterTime.class);
+        PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE // לא ניתן לשנות את ה-PendingIntent
         );
 
         if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
