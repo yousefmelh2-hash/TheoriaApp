@@ -25,8 +25,7 @@ public class MainActivity extends AppCompatActivity {
     private  Intent intent;
     private VideoView videoView;
     private PrefsManager manager;
-    private static final int REMINDER_ID = 1001; // Fixed ID so there is only one repeating alarm
-    private static final long REPEAT_INTERVAL_MS = 2L * AlarmManager.INTERVAL_DAY; // 48 hours
+
 
     //מטרה של פעולה זו היא לאתחל את המסך בעת עלייתו למסך בפעם הראשונה, לחבר את קבצי ה-XML לאתחל את הרכיבים, וגם כן לאתחל את הכפתורים
     @Override
@@ -190,8 +189,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // Both permissions are available
-        schedule48HourAlarm();
     }
     // מטרה של פעולה זו היא להמשיך את הפעולה של setPermissions כאשר חוזרים מן ההגדרות כדי להפעיל את הפעולה schedule48HoursAlarm
     @Override
@@ -209,49 +206,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-// מטרה של הפעולה הזו היא לאתחל את ההתראה הראשונה לאחר 48 שעות וכדי להפעיל את הלואלה ב ReceiverAfterTime
-    private void schedule48HourAlarm() {
-        AlarmManager manager = getSystemService(AlarmManager.class);
-        if (manager == null) {
-            return;
-        }
 
-        long firstTrigger = System.currentTimeMillis() + (2L * AlarmManager.INTERVAL_DAY); // 48 hours from now
-
-        Intent intent = new Intent(this, ReceiverAfterTime.class);
-        PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE // לא ניתן לשנות את ה-PendingIntent
-        );
-
-        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) {
-            manager.set(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
-        } else {
-            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
-        }
-
-    }
-    // מטרה של הפעולה הזו היא לאתחל את ההתראה הראשונה לאחר 24 שעות וכדי להפעיל את הלואלה ב ReceiverAfterTime
-
-    private void schedule24HourAlarm() {
-        AlarmManager manager = getSystemService(AlarmManager.class);
-        if (manager == null) {
-            return;
-        }
-
-        long firstTrigger = System.currentTimeMillis() + (1L * AlarmManager.INTERVAL_DAY); // 24 hours from now
-
-        Intent intent = new Intent(this, ReceiverAfterTime.class);
-        PendingIntent pending = PendingIntent.getBroadcast(this, REMINDER_ID, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE // לא ניתן לשנות את ה-PendingIntent
-        );
-
-        if (Build.VERSION.SDK_INT >= 31 && !manager.canScheduleExactAlarms()) { // מפעילים כאשר אין הרשאה להתראה מדויקת בזמן
-            manager.set(AlarmManager.RTC_WAKEUP, firstTrigger, pending);
-        } else {
-            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, firstTrigger, pending); // מתזמנים את זה בזמן מדויק ואפילו אם הטלפון במצב כבוי
-        }
-
-    }
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
     private void initComponents() {
