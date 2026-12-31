@@ -22,7 +22,6 @@ import java.util.Collections;
 
 
 public class Practice extends AppCompatActivity {
-    private  int totalQuestions=0;
 private int questionIndex =0;
 
     private TextView tvQuestion;
@@ -83,37 +82,15 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
         btnNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Button press bounce animation
-                v.animate()
-                        .scaleX(0.90f) // shrink the button in its width
-                        .scaleY(0.90f) // shrink the button in its height
-                        .setDuration(80) // duration of the animation (80 milliseconds)
-                        .withEndAction(new Runnable() { // when the 80 milliseconds animation ends this code runs
-                            @Override                   // also runnable is the container of code we want to execute when first animation ends
-                            public void run() { // code runs to return the button to its original size
-                                v.animate()
-                                        .scaleX(1f)
-                                        .scaleY(1f)
-                                        .setDuration(80)
-                                        .start();
-                            }
-                        })
-                        .start();
 
-                if (questionIndex <totalQuestions){ // אם טוענים שאלה קודמת
+                if (questionIndex + 1 < questions.size()) {
+
                     questionIndex++;
                     loadPreviousQuestion();
 
-                }
-                else { // אם טוענים שאלה חדשה
-                    loadPracticeQuestion(); // טוענים שאלת תמרורים
-                    if (currentQuestion != null) {
+                } else {
 
-                        questions.add(currentQuestion); // מוסיפים אם השאלה למערך
-
-                        questionIndex++; // אינדקס של השאלה
-                        totalQuestions = questionIndex;  // מספר השאלות הכולל
-                    }
+                    loadPracticeQuestion();
 
                 }
             }
@@ -166,6 +143,9 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
 
             handler.post(() -> {
                 if (currentQuestion != null) {
+                    questions.add(currentQuestion);
+                    questionIndex = questions.size() - 1;
+
                     tvQuestion.setText(currentQuestion.questionText); // משנים את הטקסט הראשי של המסך לשאלה
 
                     currentCorrectAnswer = currentQuestion.correctAnswer; // שאלה נוכחית
@@ -232,7 +212,7 @@ private RadioButton radioBtnAnswer1, radioBtnAnswer2, radioBtnAnswer3, radioBtnA
         }
 
         // בדיקה האם המשתמש כבר בחר תשובה בעבר
-        if (currentQuestion.selectedAnswer != null) {
+        if (currentQuestion.selectedAnswer != null && !currentQuestion.selectedAnswer.isEmpty()) {
 
             // צביעת התשובה הנכונה בירוק
             if (radioBtnAnswer1.getText().toString().equals(currentCorrectAnswer))

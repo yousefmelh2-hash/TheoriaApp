@@ -5,6 +5,9 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
         setPermissions();
     }
 
+
+
     // מתודה שמטרתה לארגן את כל הכפתורים שיש במחלקה כדי לקבל פונקציות כאשר לוחצים
     private void setListeners() {
 
@@ -72,6 +77,33 @@ public class MainActivity extends AppCompatActivity {
         });
 
     }
+    private void setPermissions() {
+        // 1. Notification popup
+        if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
+            return; // Stops here until user taps Allow/Deny
+        }
+
+        // 2. Exact alarm Settings screen
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager alarmManager = getSystemService(AlarmManager.class);
+            if (alarmManager != null && !alarmManager.canScheduleExactAlarms()) {
+                Intent intent = new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                intent.setData(Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            }
+        }
+    }
+//מטרה של פעולה זו היא לבדוק מה קורה אחרי שלוחצים על Allow או deny בהתראות
+@Override
+public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    if (requestCode == 100) {
+        setPermissions(); // Runs again after Allow/Deny to open step 2
+    }
+}
 
     private void openPracticeDialog() {// המטרה של המתודה זה ליצור ולהציג את ה-AlertDialog
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_set_practicetype, null);
@@ -94,6 +126,13 @@ public class MainActivity extends AppCompatActivity {
              String  practiceType="תמרורים";
                 Intent intent=new Intent(getApplicationContext(), Practice.class);
                 intent.putExtra("practiceType",practiceType);
+
+                if (!hasInternetConnection()) {
+                    Toast.makeText(MainActivity.this,
+                            "No internet connection. Only questions without images will be available.",
+                            Toast.LENGTH_LONG).show();
+                }
+
                 startActivity(intent);
 
             }
@@ -104,6 +143,13 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent=new Intent(getApplicationContext(), Practice.class);
                 String    practiceType="בטיחות";
                 intent.putExtra("practiceType",practiceType);
+
+                if (!hasInternetConnection()) {
+                    Toast.makeText(MainActivity.this,
+                            "No internet connection. Only questions without images will be available.",
+                            Toast.LENGTH_LONG).show();
+                }
+
                 startActivity(intent);
             }
         });
@@ -113,6 +159,13 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent=new Intent(getApplicationContext(), Practice.class);
                 String practiceType="הכרת הרכב";
                 intent.putExtra("practiceType",practiceType);
+
+                if (!hasInternetConnection()) {
+                    Toast.makeText(MainActivity.this,
+                            "No internet connection. Only questions without images will be available.",
+                            Toast.LENGTH_LONG).show();
+                }
+
                 startActivity(intent);
             }
         });
@@ -122,6 +175,13 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent=new Intent(getApplicationContext(), Practice.class);
                 String practiceType="חוקי התנועה";
                 intent.putExtra("practiceType",practiceType);
+
+                if (!hasInternetConnection()) {
+                    Toast.makeText(MainActivity.this,
+                            "No internet connection. Only questions without images will be available.",
+                            Toast.LENGTH_LONG).show();
+                }
+
                 startActivity(intent);
             }
         });
@@ -156,57 +216,27 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // מטרה של פעולה זו היא להסדיר את ההרשאות כדי לגרום והתראות לעבוד
-    private void setPermissions() {
-        // 1. Request notification permission
-        if (Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
 
-            requestPermissions(new String[]{
-                    Manifest.permission.POST_NOTIFICATIONS
-            }, 100);
 
-            return;
-        }
 
-        // 2. Request Exact Alarm permission
-        if (Build.VERSION.SDK_INT >= 31) {
+    private boolean hasInternetConnection() {//המטרה של פעולה זו היא להחזיר אמת אם יש למשתמש אינטרנט ושקר אחרת
 
-            AlarmManager manager = getSystemService(AlarmManager.class);
+        ConnectivityManager cm =
+                (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
 
-            if (manager != null && // בודקים אם אין אישור להתראות מדויקות
-                    !manager.canScheduleExactAlarms()) {
+        if (cm == null) return false;
 
-                Intent intent = new Intent(
-                        android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM // פותחים את ההגדרות כדי לאפשר התראות מדויקות
-                );
+        Network network = cm.getActiveNetwork();
 
-                intent.setData(Uri.parse("package:" + getPackageName())); // מכינים את הכתובת לאפליקציה שלנו
+        if (network == null) return false;
 
-                startActivity(intent);
-                return;
-            }
-        }
+        NetworkCapabilities capabilities =
+                cm.getNetworkCapabilities(network);
 
+        return capabilities != null &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
-    // מטרה של פעולה זו היא להמשיך את הפעולה של setPermissions כאשר חוזרים מן ההגדרות כדי להפעיל את הפעולה schedule48HoursAlarm
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        setPermissions();
-    }
-    //בודק מה קורה אחרי שלחצנו על Allow ו Deny
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) { // מערכים להרשאות ומערכים של קודי הצלחה או כשילה
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == 100) {  // בודק האם חזרה תשובה מבקשת ההרשאה שהרגע ענינו עליה
-            setPermissions();
-        }
-    }
-
-
 
     //  מטרה של פעולה זו היא לקשר את הרכיבים שיש ב XML לקוד ב JAVA ולהכין SharedPrefrences
     private void initComponents() {
