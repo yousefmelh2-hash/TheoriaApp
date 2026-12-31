@@ -194,7 +194,7 @@ public class SimulationTest extends AppCompatActivity {
                     radioGroup.clearCheck();
                     if (currentQuestion.imageUri != null && !currentQuestion.imageUri.isEmpty()) {
                         picture.setVisibility(View.VISIBLE); // מציגים את התמונה אם הכל תקין
-                        tvQuestion.setTranslationY(0); // returning the text to its normal place after showing the image
+
 
                         // Use Glide to download and display the image from the URL
                         Glide.with(this)
@@ -204,7 +204,7 @@ public class SimulationTest extends AppCompatActivity {
                     } else {
                         // Hide the ImageView if there is no image for this question
                         picture.setVisibility(View.GONE);
-                        tvQuestion.setTranslationY(420); // lowering the text when there is no picture
+
                     }
                 }
             });
@@ -237,7 +237,6 @@ public class SimulationTest extends AppCompatActivity {
 
         } else {
             picture.setVisibility(View.GONE); // Hide the ImageView if there is no image for this question
-            tvQuestion.setTranslationY(420); // lowering the text when there is no picture
 
         }
 
