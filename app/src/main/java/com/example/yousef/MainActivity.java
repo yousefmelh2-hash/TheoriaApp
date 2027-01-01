@@ -82,8 +82,8 @@ public class MainActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= 33 &&
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                         != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
-            return; // Stops here until user taps Allow/Deny
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100); // show the permissions pop up
+            return; // Stops here until user taps Allow/Deny                                          // array used for multiple permissions
         }
 
         // 2. Exact alarm Settings screen
@@ -100,8 +100,8 @@ public class MainActivity extends AppCompatActivity {
 @Override
 public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    if (requestCode == 100) {
-        setPermissions(); // Runs again after Allow/Deny to open step 2
+    if (requestCode == 100 && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+        setPermissions(); // Runs step 2 ONLY if user tapped Allow
     }
 }
 
